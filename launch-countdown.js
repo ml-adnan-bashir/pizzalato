@@ -99,15 +99,15 @@
 
   function updateSoundUI() {
     button.setAttribute('aria-pressed', String(enabled));
-    label.textContent = enabled ? 'Turn sound off' : 'Turn sound on';
+    label.textContent = enabled ? 'Sound on' : 'Sound off';
     const selected = tracks.filter(track => !track.toggle || track.toggle.checked);
-    if (!enabled) note.textContent = 'A little rhythm for the countdown. Sound starts when you choose.';
+    if (!enabled) note.textContent = '';
     else if (document.hidden) note.textContent = 'Sound paused while this page is in the background.';
-    else if (!selected.length) note.textContent = 'Choose Tick-tock or Tabla & dhol to hear sound.';
+    else if (!selected.length) note.textContent = '';
     else if (selected.some(track => track.state === 'blocked')) note.textContent = 'Playback was blocked. Turn sound off, then on to try again.';
     else if (selected.some(track => track.state === 'unavailable')) note.textContent = 'A sound could not load. The countdown continues; turn sound off and on to retry.';
     else if (selected.some(track => track.state === 'loading')) note.textContent = 'Starting your countdown sounds…';
-    else note.textContent = `${selected.map(track => track.name).join(' + ')} playing.`;
+    else note.textContent = '';
   }
 
   function reconcileAudio() {

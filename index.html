@@ -25,13 +25,11 @@
     h1{margin:0;font-size:clamp(40px,6.8vw,66px);line-height:1.06;font-weight:800;letter-spacing:-.065em}
     h1 span{color:var(--red)}
     .subtitle{margin:16px auto 0;max-width:360px;font-size:15px;line-height:1.7;color:var(--muted)}
-    .board{position:relative;display:inline-block;max-width:100%;margin:30px auto 0;padding:18px clamp(10px,3vw,34px) 23px;border:1px solid #3b3b35;border-radius:14px;background:linear-gradient(145deg,#282923,#171915);box-shadow:0 22px 40px -22px #26221a80,0 2px 0 #090a08,inset 0 1px 0 #ffffff17}
-    .board-head{display:flex;justify-content:space-between;align-items:center;margin:0 1px 16px;color:#b7b6aa;font-size:9px;letter-spacing:.2em;font-weight:600;text-align:left}
-    .board-head span:last-child{color:#e2c38c;letter-spacing:.1em}
+    .board{display:inline-block;max-width:100%;margin:32px auto 0;padding:0;border:0;background:transparent;box-shadow:none}
     .countdown{display:flex;align-items:flex-start;justify-content:center;gap:clamp(5px,1.2vw,16px);font-variant-numeric:tabular-nums}
     .unit{min-width:0}
     .digits{display:flex;justify-content:center;gap:clamp(3px,.65vw,8px)}
-    .unit-label{display:block;margin-top:14px;color:#d7d3c5;font-size:clamp(8px,1.2vw,10px);font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+    .unit-label{display:block;margin-top:14px;color:var(--muted);font-size:clamp(8px,1.2vw,10px);font-weight:600;letter-spacing:.2em;text-transform:uppercase}
     .digit{position:relative;width:var(--card-w);height:var(--card-h);perspective:900px;border-radius:6px;background:#0f100e;box-shadow:0 3px 3px #0008,0 0 0 1px #080907;font-family:Inter,Arial,sans-serif;font-variant-numeric:tabular-nums;font-weight:750}
     .half{position:absolute;left:0;width:100%;height:50%;overflow:hidden;backface-visibility:hidden;color:#fff8e6}
     .half.top{top:0;border-radius:6px 6px 1px 1px;background:linear-gradient(#383a32,#2d3029);transform-origin:bottom center;box-shadow:inset 0 1px 0 #ffffff19}
@@ -43,7 +41,7 @@
     .flap{z-index:3}
     .flap.top{animation:fold-top 240ms ease-in forwards}
     .flap.bottom{animation:fold-bottom 240ms 240ms ease-out both}
-    .separator{height:var(--card-h);display:flex;align-items:center;color:#d1cab7;font-size:clamp(20px,3vw,38px);font-weight:500;line-height:1}
+    .separator{height:var(--card-h);display:flex;align-items:center;color:#b49f8c;font-size:clamp(20px,3vw,38px);font-weight:500;line-height:1}
     .launch-date{margin:23px 0 0;font-size:12px;color:var(--muted);line-height:1.8;letter-spacing:.02em}
     .launch-date time{font-weight:650;color:#584e45}
     .sound-controls{display:flex;flex-direction:column;align-items:center;gap:12px;margin:24px auto 0}
@@ -51,10 +49,6 @@
     .sound-button:hover{background:#f5ecdf;border-color:#cdbba4}
     .sound-button[aria-pressed="true"]{background:var(--red);color:white;border-color:var(--red)}
     .sound-button svg{width:16px;height:16px;flex:none}
-    .sound-choices{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:0;border:0;padding:0;color:#6d6055;font-size:11px}
-    .sound-choices label{display:flex;align-items:center;gap:7px;min-height:30px;cursor:pointer}
-    .sound-choices input{margin:0;accent-color:var(--red);width:14px;height:14px}
-    #sound-note{min-height:16px;max-width:420px;margin:0;color:var(--muted);font-size:10px;line-height:1.6}
     :focus-visible{outline:2px solid var(--red);outline-offset:4px}
     .fallback{margin:20px 0 0;font-size:14px;color:var(--red)}
     .fallback a{color:inherit;text-underline-offset:3px}
@@ -64,7 +58,7 @@
     @keyframes pizza-turn{to{transform:rotate(360deg)}}
     @keyframes fold-top{from{transform:rotateX(0)}to{transform:rotateX(-90deg)}}
     @keyframes fold-bottom{from{transform:rotateX(90deg)}to{transform:rotateX(0)}}
-    @media(max-width:420px){main{padding-inline:10px}.board{padding-inline:10px;border-radius:10px}.board-head{font-size:8px;letter-spacing:.12em}.subtitle{font-size:14px}.pizza-wrap{width:122px;height:122px}.pizza{width:78px;height:82px}}
+    @media(max-width:420px){main{padding-inline:10px}.subtitle{font-size:14px}.pizza-wrap{width:122px;height:122px}.pizza{width:78px;height:82px}}
     @media(max-height:750px) and (min-width:600px){header{padding-top:20px}main{padding-top:16px}.pizza-wrap{width:100px;height:100px;margin-bottom:18px}.pizza{width:65px;height:68px}.board{margin-top:22px}h1{font-size:50px}}
     @media(prefers-reduced-motion:reduce){.pizza{animation:none;will-change:auto}.flap{animation:none!important}.sound-button{transition:none}}
   </style>
@@ -83,7 +77,7 @@
       <h1 id="coming-soon-title">Coming soon<span>.</span></h1>
       <p class="subtitle">Our new website arrives with 2027.</p>
       <div class="board">
-        <div class="board-head" aria-hidden="true"><span>Launch countdown</span><span>2027 · PKT</span></div>
+        
         <div class="countdown" id="countdown" role="timer" aria-labelledby="countdown-status" aria-live="off" hidden>
           <div class="unit" data-unit="hours" aria-hidden="true"><div class="digits"></div><span class="unit-label">Hours</span></div>
           <span class="separator" aria-hidden="true">:</span>
@@ -95,21 +89,17 @@
       </div>
       <p class="launch-date"><time datetime="2027-01-01T00:00:00+05:00">Midnight · 1 January 2027</time><br>Pakistan Standard Time</p>
       <div class="sound-controls">
-        <button class="sound-button" id="sound-toggle" type="button" aria-pressed="false" aria-describedby="sound-note">
+        <button class="sound-button" id="sound-toggle" type="button" aria-pressed="false" >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z"/><path d="M15 8a6 6 0 0 1 0 8M18 5a10 10 0 0 1 0 14"/></svg>
-          <span id="sound-label">Turn sound on</span>
+          <span id="sound-label">Sound off</span>
         </button>
-        <fieldset class="sound-choices">
-          <legend class="sr-only">Choose your countdown sounds</legend>
-          <label><input id="clock-toggle" type="checkbox" checked>Tick-tock</label>
-          <label><input id="beat-toggle" type="checkbox" checked>Tabla &amp; dhol</label>
-        </fieldset>
-        <p id="sound-note" role="status">A little rhythm for the countdown. Sound starts when you choose.</p>
+        <span id="sound-note" class="sr-only" role="status"></span>
       </div>
       <noscript><p class="fallback">The countdown needs JavaScript. <a href="full-site.html">Visit the full website</a>.</p></noscript>
     </section>
   </main>
   <footer>Chakri Road &nbsp;·&nbsp; Rawalpindi</footer>
-  <script src="launch-countdown.js?v=2027-flaps-1" defer></script>
+  <script src="launch-countdown.js?v=2027-flaps-3" defer></script>
+  <script src="analytics.js?v=clicks-1" defer></script>
 </body>
 </html>
