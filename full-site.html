@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en-PK"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#be1526"><meta name="description" content="Explore Pizzalato’s pizzas, burgers, Pepsi meal deals and sides from Chakri Road, Rawalpindi.">
+<title>Pizzalato | Pizza, burgers & deals</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<script src="menu.js" defer></script><script src="app.js" defer></script></head>
+<body><a class="skip" href="#menu">Skip to menu</a>
+<header class="top"><div class="header-inner"><a class="brand" href="#home" aria-label="Pizzalato home"><img src="assets/mark.svg" alt=""><span>Pizzalato</span></a>
+<nav aria-label="Main navigation"><a class="active" href="#menu" id="nav-menu">Menu</a><button id="nav-deals">Deals</button><button data-location>Our location</button></nav>
+<div class="head-actions"><button class="location-button" data-location><i data-icon="pin"></i><span>Rawalpindi</span></button><button id="bag" class="bag"><i data-icon="bag"></i><span>My bag</span><b id="bag-count">0</b></button></div></div></header>
+<main id="home"><section class="hero" aria-label="Featured meal offers" aria-roledescription="carousel">
+<div class="herophoto" id="hero-photo"></div><div class="hero-fade"></div>
+<div class="hero-inside"><div class="hero-copy" id="hero-copy"><div class="offer-label"><span></span><span id="offer-label">PIZZALATO MEAL DEALS</span></div>
+<h1 id="hero-title">PIZZA<br><em>FEAST.</em></h1><p id="hero-desc">Your favourite pizza, golden garlic bread and an ice-cold Pepsi.</p><button class="hero-cta" id="hero-order">Order this deal <i data-icon="bag"></i></button></div></div>
+<div class="price-stamp"><small id="price-pre">FROM</small><strong id="hero-price">Rs. 699</strong></div>
+<div class="hero-bottom"><div class="dots" id="dots" aria-label="Choose a featured offer"></div><div class="hero-controls"><button id="prev" aria-label="Previous offer"><i data-icon="prev"></i></button><button id="next" aria-label="Next offer"><i data-icon="next"></i></button></div></div>
+</section>
+<section class="menu-area container" id="menu"><div class="title-row"><h2>Explore the menu<span>.</span></h2><button class="search-toggle" id="search-toggle" aria-expanded="false"><i data-icon="search"></i><span>Search menu</span></button></div>
+<div class="searchbox" id="searchbox" hidden><i data-icon="search"></i><input id="search" type="search" placeholder="Search pizzas, burgers, deals…" aria-label="Search all menu items"><button id="clear-search" aria-label="Close search"><i data-icon="close"></i></button></div>
+<div class="categories" id="categories" role="group" aria-label="Menu categories"></div>
+<div class="section-head"><div><div class="section-kicker"><b></b><span id="kicker">MEAL DEALS</span></div><h2 id="list-title">Featured deals</h2></div><span id="item-count"></span></div>
+<div id="products" class="products"></div></section></main>
+<footer><div class="container foot"><div><a class="brand footbrand" href="#home"><img src="assets/mark.svg" alt=""><span>Pizzalato</span></a><p>Dine-in · Takeaway · Home delivery</p></div><div><strong>Chakri Road, Rawalpindi</strong><p>Lower Ground, Fazal Plaza</p></div><a class="footphone" href="tel:+92515126376" id="footer-phone"></a></div></footer>
+<dialog id="modal" aria-labelledby="dialog-title"><div id="modal-inner"></div></dialog><div id="toast" role="status"></div></body></html>

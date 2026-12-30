@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#faf7f0">
-  <meta name="description" content="Pizzalato. Our new website is coming soon.">
-  <title>Pizzalato | Coming soon</title>
+  <meta name="description" content="Pizzalato launches at midnight Pakistan time on 1 January 2027. Count down to a delicious new year.">
+  <title>Pizzalato | Launching New Year 2027</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <style>
     @font-face{font-family:Inter;src:url('assets/inter.woff2') format('woff2');font-weight:100 900;font-display:swap}
@@ -30,6 +30,9 @@
     .countdown strong{font-size:36px;font-weight:650;letter-spacing:-.04em;line-height:1}
     .countdown small{font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
     .separator{font-size:29px;line-height:1;color:#b9a798}
+    .launch-date{margin:24px 0 0;font-size:11px;color:var(--muted);line-height:1.7;letter-spacing:.03em}
+    .fallback{margin:20px 0 0;font-size:14px;color:var(--red)}
+    .fallback a{color:inherit;text-underline-offset:3px}
     footer{text-align:center;padding:20px 24px 30px;color:var(--muted);font-size:11px;letter-spacing:.09em;line-height:1.6}
     [hidden]{display:none!important}
     @keyframes pizza-turn{to{transform:rotate(360deg)}}
@@ -47,17 +50,21 @@
   <main>
     <section class="stage" aria-labelledby="coming-soon-title">
       <div class="pizza-wrap" aria-hidden="true"><img class="pizza" src="assets/mark.svg" alt="" width="120" height="125"></div>
-      <p class="eyebrow">Fresh out of the oven. Almost.</p>
+      <p class="eyebrow">A delicious new year awaits</p>
       <h1 id="coming-soon-title">Coming soon<span>.</span></h1>
-      <p class="subtitle">Our new website is on its way.</p>
-      <div class="countdown" id="countdown" role="timer" aria-label="Time until the website launches" hidden>
-        <div><strong id="minutes">02</strong><small>Minutes</small></div>
+      <p class="subtitle">Our new website arrives with 2027.</p>
+      <div class="countdown" id="countdown" role="timer" aria-label="Time until midnight Pakistan time on 1 January 2027" aria-live="off" hidden>
+        <div><strong id="hours">00</strong><small>Hours</small></div>
+        <span class="separator" aria-hidden="true">:</span>
+        <div><strong id="minutes">00</strong><small>Minutes</small></div>
         <span class="separator" aria-hidden="true">:</span>
         <div><strong id="seconds">00</strong><small>Seconds</small></div>
       </div>
+      <p class="launch-date"><time datetime="2027-01-01T00:00:00+05:00">Midnight · 1 January 2027</time><br>Pakistan Standard Time</p>
+      <noscript><p class="fallback">The countdown needs JavaScript. <a href="full-site.html">Visit the full website</a>.</p></noscript>
     </section>
   </main>
   <footer>Chakri Road &nbsp;·&nbsp; Rawalpindi</footer>
+  <script src="launch-countdown.js" defer></script>
 </body>
 </html>
-
