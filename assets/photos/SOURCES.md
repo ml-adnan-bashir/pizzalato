@@ -31,3 +31,7 @@ The size selector switches between the two retailer photographs. The website ser
 ## Earlier derivatives
 
 The older `studio-*.webp` files are AI-assisted derivatives retained in repository history/assets. They are no longer used by the storefront. The earlier generated background is also unused. No external-source prices were copied over the owner's menu prices during this image update.
+
+## Full product views
+
+Pizzalato Express uses the complete 1536 × 780 poster (`60612.webp`). Matka Pizza opens with `original-matka-pizza.jpg`. Its additional photos are the restaurant's `1000000114.jpg` (WebP content, served as `matka-tray.webp`) and `1000000113.png` (served as `matka-pull.png`). The updated reel shows the complete Express poster, the whole clay pot and the cheese pull.

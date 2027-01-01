@@ -63,3 +63,60 @@
   });
   viewer.addEventListener('click', event => { if (event.target === viewer) viewer.close(); });
 })();
+
+(() => {
+  const viewer = document.getElementById('food-viewer');
+  const title = viewer.querySelector('strong');
+  const pane = viewer.querySelector('.food-scroll');
+  const image = pane.querySelector('img');
+  const zoom = viewer.querySelector('.zoom');
+  const prev = viewer.querySelector('.previous');
+  const next = viewer.querySelector('.next');
+  const albums = {
+    express: ['Pizzalato Express', [
+      ['60612.webp', 'Full one-metre pizza with three dips, serving size and dine-in deal price']
+    ]],
+    'original-matka-pizza': ['Matka Pizza', [
+      ['original-matka-pizza.jpg', 'Whole clay pot topped with melted cheese, peppers and olives'],
+      ['matka-tray.webp', 'Matka Pizza served on its tray with dip'],
+      ['matka-pull.png', 'Cheese stretching above the clay pot']
+    ]]
+  };
+  let album, index;
+  function magnify(enlarge) {
+    pane.classList.toggle('zoomed', enlarge);
+    zoom.textContent = enlarge ? '−' : '+';
+    zoom.setAttribute('aria-label', enlarge ? 'Zoom out' : 'Zoom in');
+    pane.scrollLeft = (pane.scrollWidth - pane.clientWidth) / 2;
+    pane.scrollTop = (pane.scrollHeight - pane.clientHeight) / 2;
+  }
+  function display(n) {
+    index = (n + album.length) % album.length;
+    const [file, description] = album[index];
+    image.alt = description;
+    image.src = 'assets/photos/' + file;
+    prev.hidden = next.hidden = album.length === 1;
+    magnify(false);
+  }
+  document.addEventListener('click', event => {
+    const button = event.target.closest('.expand-food');
+    if (!button) return;
+    const [name, photos] = albums[button.parentElement.dataset.photo];
+    title.textContent = name;
+    album = photos;
+    display(0);
+    viewer.showModal();
+  });
+  prev.onclick = () => display(index - 1);
+  next.onclick = () => display(index + 1);
+  viewer.querySelector('.dismiss').onclick = () => viewer.close();
+  zoom.onclick = image.onclick = () => magnify(!pane.classList.contains('zoomed'));
+  viewer.addEventListener('keydown', event => {
+    if (pane.classList.contains('zoomed') || album.length === 1) return;
+    if (event.key === 'ArrowLeft') display(index - 1);
+    if (event.key === 'ArrowRight') display(index + 1);
+  });
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
+})();

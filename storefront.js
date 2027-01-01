@@ -59,7 +59,11 @@
     if (!photoKey) return '';
     const beverage=item.drink ? (item.drink==='1.5 L'?'coke-large':'coke-small') : '';
     const drinkMarkup=beverage ? window.drinkPanel(beverage,item.drink.startsWith('2 ×')) : '';
-    return `<div data-photo="${esc(photoKey)}" class="deal-photo ${beverage?'with-drink':''} ${photoKey==='express'?'wide-photo':''}">${photo(photoKey,'',item.name)}${drinkMarkup}${item.badge?`<span class="deal-badge">${esc(item.badge)}</span>`:''}</div>`;
+    const expand = photoKey==='express' || photoKey==='original-matka-pizza'
+      ? `<button type="button" class="expand-food" aria-label="View full ${esc(item.name)} photo" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="4,9 4,4 9,4"/><polyline points="15,4 20,4 20,9"/><polyline points="20,15 20,20 15,20"/><polyline points="9,20 4,20 4,15"/></svg>
+        </button>` : '';
+    return `<div data-photo="${esc(photoKey)}" class="deal-photo ${beverage?'with-drink':''} ${photoKey==='express'?'wide-photo':''}">${photo(photoKey,'',item.name)}${drinkMarkup}${item.badge?`<span class="deal-badge">${esc(item.badge)}</span>`:''}${expand}</div>`;
   }
   function priceMarkup(item) {return `${item.variants.length>1?'<small>From </small>':''}${money(item.variants[0][1])}`;}
   function card(item, featured=false) {

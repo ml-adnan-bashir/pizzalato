@@ -146,3 +146,28 @@ dialog{padding:0;border:0;border-radius:13px;color:var(--ink);background:var(--p
   .venue-strip button:last-child{display:none}
   .venue-strip button:nth-child(3) img{object-position:28% 50%}
 }
+
+/* Keep both the original poster and the whole clay pot visible. */
+.deal-photo[data-photo="express"]{background:#fdc51a}
+.deal-photo[data-photo="original-matka-pizza"]{background:#ad170f}
+.deal-photo:is([data-photo="express"],[data-photo="original-matka-pizza"])>.original-photo{filter:none}
+.deal-photo .expand-food{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:transparent;cursor:zoom-in;z-index:3}
+.expand-food:focus-visible{outline-offset:-4px}
+.expand-food svg{position:absolute;right:7px;bottom:4px;width:clamp(25px,2.4vw,33px);padding:5px;border-radius:50%;background:#20150fce;fill:none;stroke:white;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.expand-food:is(:hover,:focus-visible) svg{background:var(--red)}
+.product-dialog-photo:has(.wide-photo){background:#fdc51a}
+.product-dialog-photo:has([data-photo="original-matka-pizza"]){background:#ad170f}
+#food-viewer{background:#1e1916;color:white;max-width:96vw;max-height:96svh;overflow:hidden}
+#food-viewer::backdrop{background:#100b09eb}
+.food-toolbar{display:flex;align-items:center;padding:4px 5px 4px 14px;gap:2px}
+.food-toolbar strong{font-size:clamp(13px,2vw,17px);margin-right:auto}
+.food-toolbar button{display:grid;place-items:center;flex:none;width:42px;height:42px;font-size:26px;line-height:1;background:none;border:0;border-radius:50%;padding:0}
+.food-toolbar button:hover{background:#ffffff26}
+.food-toolbar button:focus-visible{outline-offset:-3px}
+.food-scroll{max-height:calc(96svh - 50px);overflow:auto;overscroll-behavior:contain}
+.food-scroll img{width:auto;height:auto;max-width:96vw;max-height:calc(96svh - 50px);cursor:zoom-in}
+.food-scroll.zoomed img{width:200%;max-width:none;max-height:none;cursor:zoom-out}
+#food-viewer:has(.zoomed){width:min(96vw,1536px)}
+#food-reel{object-fit:contain;object-position:center;background:#b31c28}
+.wide-photo .expand-food svg{bottom:auto;top:3px;right:5px;width:clamp(19px,11%,33px);padding:1.5%}
+.wide-photo .deal-badge{top:3px;left:5px}

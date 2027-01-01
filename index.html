@@ -14,7 +14,7 @@
   <title>Pizzalato | Pizza, burgers & deals in Rawalpindi</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="storefront.css?v=20270101-coke-v2">
+  <link rel="stylesheet" href="storefront.css?v=20270101-full-v1">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Pizzalato", "url": "https://pizzalato.pk/", "image": "https://pizzalato.pk/assets/photos/60615.webp", "telephone": "+92-348-2126376", "address": {"@type": "PostalAddress", "streetAddress": "Lower Ground, Fazal Plaza, Chakri Road", "addressLocality": "Rawalpindi", "addressRegion": "Punjab", "addressCountry": "PK"}, "hasMenu": "https://pizzalato.pk/#menu"}</script>
 </head>
 <body data-page="restaurant">
@@ -42,7 +42,7 @@
       </div>
       <div class="hero-visual">
         <div id="hero-food" class="hero-food" aria-hidden="true"></div>
-        <video id="food-reel" muted loop playsinline preload="none" aria-label="Pizzalato pizzas, crunchy chicken, wings and Coca-Cola on Chakri Road" src="assets/pizzalato.mp4"></video>
+        <video id="food-reel" muted loop playsinline preload="none" aria-label="Pizzalato pizzas, crunchy chicken, wings and Coca-Cola on Chakri Road" src="assets/pizzalato.mp4?v=full1"></video>
         <button type="button" class="reel-toggle" id="reel-toggle" aria-controls="food-reel" aria-label="Play video" hidden>
           <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="play" d="M6 3v18l15-9z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
         </button>
@@ -96,6 +96,16 @@
   </main>
   <footer class="site-footer wrap"><div><a class="brand" href="#home"><svg class="original-brand" viewBox="630 14 410 183" role="img" aria-label="Pizzalato" preserveAspectRatio="xMidYMid meet"><image href="assets/photos/60614.webp" width="1229" height="1536" /></svg></a><p>Pizza. People. Good times.</p></div><nav aria-label="Footer"><a href="#menu">Menu</a><a href="#deals">Deals</a><a href="#visit">Find us</a><a href="tel:+92515126376">051 5126376</a></nav><div class="footer-end"><span>© 2027 Pizzalato</span><button id="site-sound" class="sound-switch" aria-pressed="false" type="button">Sound off</button><span id="sound-status" class="sr-only" role="status"></span></div></footer>
   <button id="mobile-bag" class="mobile-bag" type="button" hidden><span>View bag</span><strong id="mobile-total">Rs. 0</strong></button>
+  <dialog id="food-viewer" aria-labelledby="food-viewer-title">
+    <div class="food-toolbar">
+      <strong id="food-viewer-title"></strong>
+      <button type="button" class="previous" aria-label="Previous product photo">‹</button>
+      <button type="button" class="next" aria-label="Next product photo">›</button>
+      <button type="button" class="zoom" aria-label="Zoom in">+</button>
+      <button type="button" class="dismiss" aria-label="Close product photo" autofocus>×</button>
+    </div>
+    <div class="food-scroll" tabindex="0"><img alt=""></div>
+  </dialog>
   <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-title">
     <button type="button" class="close-button" data-close-product aria-label="Close item">×</button>
     <div id="product-image" class="product-dialog-photo"></div>
@@ -108,10 +118,10 @@
     <form id="cart-form"><div class="subtotal"><span>Subtotal</span><strong id="cart-subtotal">Rs. 0</strong></div><label for="order-mode">How would you like it?</label><select id="order-mode"><option value="delivery">Home delivery</option><option value="takeaway">Takeaway</option></select><label for="customer-name">Your name</label><input id="customer-name" autocomplete="name" maxlength="80" required><div id="address-wrap"><label for="customer-address">Delivery address</label><textarea id="customer-address" rows="2" autocomplete="street-address" maxlength="500" required></textarea></div><label for="order-notes">Anything else? <span class="optional">Optional</span></label><textarea id="order-notes" rows="2" maxlength="500" placeholder="Special requests or delivery instructions"></textarea><p class="checkout-note">Delivery charges and availability are confirmed on WhatsApp.</p><button id="checkout" class="button button-red" type="submit">Continue on WhatsApp</button></form>
   </dialog>
   <div id="toast" class="toast" role="status" hidden></div>
-  <script src="menu.js?v=20270101-coke-v2" defer></script>
-  <script src="photos.js?v=20270101-coke-v2" defer></script>
-  <script src="storefront.js?v=20270101-coke-v2" defer></script>
-  <script src="media.js?v=20270101-coke-v2" defer></script>
+  <script src="menu.js?v=20270101-full-v1" defer></script>
+  <script src="photos.js?v=20270101-full-v1" defer></script>
+  <script src="storefront.js?v=20270101-full-v1" defer></script>
+  <script src="media.js?v=20270101-full-v1" defer></script>
   <script src="storefront-sound.js?v=20270101-1" defer></script>
   <script src="analytics.js?v=restaurant-2" defer></script>
   <script src="new-year-fireworks.js?v=2027-1" defer></script>

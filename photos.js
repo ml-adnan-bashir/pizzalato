@@ -394,10 +394,10 @@
     "60612.webp",
     1536,
     780,
-    40,
-    255,
-    1410,
-    405
+    0,
+    0,
+    1536,
+    780
   ],
   "midnight": [
     "60613.webp",
@@ -440,7 +440,7 @@
     if(!photos[key]) return '';
     const [file,w,h,x,y,cw,ch] = photos[key];
     const packshot=key.startsWith('coke-');
-    const fit=packshot?'meet':'slice';
+    const fit=packshot || key==='express' || key==='original-matka-pizza'?'meet':'slice';
     return `<svg class="photo-view ${packshot?'packshot':'original-photo'} ${escape(className)}" viewBox="0 0 ${cw} ${ch}" role="img" aria-label="${escape(alt)}" preserveAspectRatio="xMidYMid ${fit}"><svg x="0" y="0" width="${cw}" height="${ch}" viewBox="${x} ${y} ${cw} ${ch}" overflow="hidden" preserveAspectRatio="xMidYMid meet"><image href="assets/photos/${file}" width="${w}" height="${h}" /></svg></svg>`;
   };
   window.drinkPanel = (key,pair=false) => {
