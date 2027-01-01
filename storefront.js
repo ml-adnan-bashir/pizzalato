@@ -5,6 +5,13 @@
   const money = value => 'Rs. ' + value.toLocaleString('en-PK');
   const menu = window.MENU || [];
   const byId = new Map(menu.map(item => [item.id, item]));
+  const weekly=window.pizzaWeekly;
+  function refreshWeekly(){
+    for(const [id,p] of byId)if(p.mystery)byId.delete(id);
+    const current=weekly.pick();
+    byId.set(current.id,current);
+    cart=cart.filter(row=>byId.has(row.id));
+  }
   const categories = [...new Set(menu.map(item => item.cat))];
   const bagKey = 'pizzalato-bag-v1';
   const whatsapp = 'https://wa.me/923482126376?text=';
@@ -16,6 +23,12 @@
     element.innerHTML=photo(element.dataset.categoryPhoto,'',element.dataset.photoAlt || 'Pizzalato food');
   });
 
+  if(weekly)refreshWeekly();
+  weekly?.mount('#weekly',item=>{refreshWeekly();openProduct(item.id)});
+  window.addEventListener('pizzalato-week',()=>{
+    if(selection?.p.mystery && selection.p.id!==weekly.pick().id)productDialog.close();
+    refreshWeekly();renderCart();
+  });
   function normalSelection(item, variant, choices, extras) {
     if (!Number.isInteger(variant) || !item.variants[variant]) variant = 0;
     return {p:item, variant, qty:1,
@@ -31,6 +44,7 @@
   }
   function selectionKey(config) { return JSON.stringify([config.p.id,config.variant,config.choices,config.extras]); }
   function selectionLabel(config) {
+    if(config.p.mystery)return config.p.desc;
     return [config.p.variants.length > 1 ? config.p.variants[config.variant][0] : '',
       ...config.choices.map((choice,i)=>config.p.choices[i].label+': '+choice),
       ...config.extras.map(i=>config.p.addons[i][0]),
@@ -55,6 +69,7 @@
   } catch { /* An unavailable bag never prevents browsing or ordering. */ }
 
   function imageMarkup(item, variant=0) {
+    if(item.mystery)return weekly.picture(item);
     const photoKey=item.variantPhotos?.[variant] || item.photo;
     if (!photoKey) return '';
     const beverage=item.drink ? (item.drink==='1.5 L'?'coke-large':'coke-small') : '';
@@ -101,6 +116,7 @@
   function openProduct(id) {
     const item=byId.get(id); if(!item) return;
     selection=normalSelection(item,0,[],[]);
+    $('#product-dialog .eyebrow').textContent=item.mystery?'WEEKLY MYSTERY DEAL':'MAKE IT YOURS';
     $('#product-title').textContent=item.name;
     $('#product-desc').textContent=item.variantDescriptions?.[0]||item.desc;
     $('#product-note').hidden=!item.note;
@@ -111,6 +127,7 @@
     $('#product-quantity').value=1;
     updateProductPrice();
     if(!productDialog.open) productDialog.showModal();
+    productDialog.scrollTop=0;
   }
   function toast(message) {
     clearTimeout(toastTimer); $('#toast').textContent=message; $('#toast').hidden=false;
@@ -131,6 +148,7 @@
   function addProduct() {
     if(!selection) return;
     updateProductPrice();
+    if(selection.p.mystery && selection.p.id!==weekly.pick().id){productDialog.close();refreshWeekly();renderCart();toast('A new weekly deal is available.');return}
     if(selection.p.inquiryOnly) {
       const message=`Hello Pizzalato! I’d like to ask about ${selection.p.name}.\n${selectionLabel(selection)}\nQuantity: ${selection.qty}\nListed total: ${money(unitPrice(selection)*selection.qty)}\n${selection.p.note||''}`;
       window.open(whatsapp+encodeURIComponent(message),'_blank','noopener,noreferrer'); return;
@@ -194,6 +212,7 @@
   $('#order-mode').addEventListener('change',()=>syncOrderMode($('#order-mode').value));
   $('#cart-form').addEventListener('submit',event=>{
     event.preventDefault();if(!cart.length||!event.currentTarget.reportValidity())return;
+    if(cart.some(row=>row.id.startsWith('mystery-') && row.id!==weekly.pick().id)){refreshWeekly();renderCart();alert('The weekly deal changed. Please review your bag.');return}
     const delivery=$('#order-mode').value==='delivery';
     if(!$('#customer-name').value.trim()){ $('#customer-name').focus();toast('Please enter your name.');return; }
     if(delivery && !$('#customer-address').value.trim()){ $('#customer-address').focus();toast('Please enter your delivery address.');return; }
