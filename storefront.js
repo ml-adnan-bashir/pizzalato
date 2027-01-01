@@ -113,9 +113,9 @@
     $('#product-price').textContent=money(unitPrice(selection)*selection.qty);
     $('#add-to-bag').textContent=selection.p.inquiryOnly?'Ask on WhatsApp':'Add to bag';
   }
-  function openProduct(id) {
+  function openProduct(id, flavour) {
     const item=byId.get(id); if(!item) return;
-    selection=normalSelection(item,0,[],[]);
+    selection=normalSelection(item,0,id==='midnight-pizza'?[flavour]:[],[]);
     $('#product-dialog .eyebrow').textContent=item.mystery?'WEEKLY MYSTERY DEAL':'MAKE IT YOURS';
     $('#product-title').textContent=item.name;
     $('#product-desc').textContent=item.variantDescriptions?.[0]||item.desc;
@@ -171,7 +171,7 @@
   document.addEventListener('click',event=>{
     const button=event.target.closest('button,a');if(!button)return;
     if(button.dataset.orderMode)return syncOrderMode(button.dataset.orderMode);
-    if(button.dataset.product) return openProduct(button.dataset.product);
+    if(button.dataset.product) return openProduct(button.dataset.product,button.dataset.flavour);
     if(button.dataset.category) {
       if(!categories.includes(button.dataset.category))return;
       category=button.dataset.category;query='';$('#menu-search').value='';renderMenu();$('#categories').querySelector('[aria-pressed="true"]')?.focus({preventScroll:true});return;
