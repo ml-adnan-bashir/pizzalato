@@ -17,7 +17,7 @@ Bundle contents and prices remain defined in `menu.js`, as supplied by the owner
 
 ## Venue and product reel
 
-The restaurant supplied the entrance (`1798775006401.jpg`), dining room (`1000000115.jpg`), neon wings (`60615.webp`) and exterior (`1000000116.jpg`). Both the diagonal gallery and the enlarged viewer use the AI-restored WebP copies in `assets/venue/*-hd.webp`. These reconstruct blurred details and omit background advertising and the price boards in the entrance view. The four source photographs remain unchanged in `assets/venue/` and `assets/photos/60615.webp`.
+The restaurant supplied the entrance (`1798775006401.jpg`), dining room (`1000000115.jpg`), neon wings (`60615.webp`) and exterior (`1000000116.jpg`). Both the diagonal gallery and the enlarged viewer use the AI-restored WebP copies in `assets/venue/`. The owner requested a level storefront sign (`entrance-aligned.webp`) and a clean wall with the logo and wings (`wings-clean.webp`). These are AI-assisted photographic edits that correct perspective and reconstruct the wall behind the equipment and promotional board. These reconstruct blurred details and omit background advertising and the price boards in the entrance view. The four source photographs remain unchanged in `assets/venue/` and `assets/photos/60615.webp`.
 
 The silent `assets/pizzalato.mp4` reel combines excerpts of the restaurant's `1000000118.mp4` with the cheese pull (`1000000117.jpg`), Matka pizza (`1000000114.jpg` and `1000000113.png`), a Family Deal crop, menu photos and Coca-Cola imagery. The edit includes colour adjustments, camera moves, captions and diagonal transitions.
 
