@@ -123,7 +123,7 @@ function review(){
   <label>Timing or requests (optional)<textarea name="note" rows="2" maxlength="300" placeholder="e.g. Saturday at 7 pm, label each bag"></textarea></label>
   <div id="review-list"></div>
   <p>Send one message on WhatsApp. Pizzalato will confirm availability, timing and the final total.</p>
-  <button class="primary wide">Prepare WhatsApp order</button>
+  <button class="primary wide wa-order">Prepare WhatsApp order</button>
   ${action('back','Edit bag','link wide')}</form>`);
   syncReview();
 }
@@ -161,7 +161,7 @@ function messagePreview(text){
   modal.insertAdjacentHTML('beforeend',`<div id="send"><p>${long?'Copy this order, open WhatsApp and paste it into the chat.':'Tap Continue, then press Send in WhatsApp.'}</p>
   <textarea rows="10" aria-label="WhatsApp message" readonly>${esc(text)}</textarea>
   ${long?action('copy','Copy order','secondary wide'):''}
-  <a class="jump primary wide" href="${long?chat:esc(link)}" target="_blank" rel="noopener noreferrer">${long?'Open WhatsApp':'Continue on WhatsApp'}</a>
+  <a class="jump primary wide wa-order" href="${long?chat:esc(link)}" target="_blank" rel="noopener noreferrer">${long?'Open WhatsApp':'Continue on WhatsApp'}</a>
   <div class="row">${action('change','Edit details','link')}${long?'':action('copy','Copy order','link')}</div></div>`);
   modal.scrollTop=0;$('#send a').focus({preventScroll:true});
 }

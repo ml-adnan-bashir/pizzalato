@@ -72,7 +72,7 @@
   add('masala-fries', 'Masala Fries', 'Sides', 'Crispy fries tossed with masala seasoning.', [['Regular',99],['Large',299]], 'fries');
   add('garlic-mayo-fries', 'Garlic Mayo Fries', 'Sides', 'Golden fries finished with creamy garlic mayo.', [['Regular',150],['Large',399]], 'fries');
   add('loaded-fries', 'Loaded Fries', 'Sides', 'A generous serving of fries finished with savoury toppings and sauce.', serving(599,'Loaded'), 'fries');
-  add('signature-dip', 'Signature Dip', 'Sides', 'A portion of Pizzalato’s signature dipping sauce.', serving(60,'One dip'), 'dip');
+  add('signature-dip', 'Signature Dip', 'Sides', 'A portion of Pizzalato’s signature dipping sauce.', serving(60,'One dip'), 'dip', {photo:'signature-dip'});
 
   const bottled = [['345 ml',99],['1.5 L',299]];
   add('coca-cola', 'Coca-Cola', 'Drinks', 'Chilled Coca-Cola Original Taste.', bottled, 'coca-cola');

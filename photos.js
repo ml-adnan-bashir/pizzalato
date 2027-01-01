@@ -3,6 +3,8 @@
   // Original restaurant assets. Coordinates select rectangular photo areas only;
   // the downloaded source pixels are unchanged (see assets/photos/SOURCES.md).
   const photos = {
+  // Frame the ramekin in Pizzalato’s own garlic mayo fries photograph.
+  "signature-dip": ["original-garlic-mayo-fries.jpg",1286,967,179,442,398,384],
   "original-oven-baked-wings": [
     "original-oven-baked-wings.jpg",
     1024,

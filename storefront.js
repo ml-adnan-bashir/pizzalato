@@ -111,6 +111,7 @@
     selection.qty=count($('#product-quantity').value);
     $('#product-quantity').value=selection.qty;
     $('#product-price').textContent=money(unitPrice(selection)*selection.qty);
+    $('#add-to-bag').classList.toggle('wa-order',!!selection.p.inquiryOnly);
     $('#add-to-bag').textContent=selection.p.inquiryOnly?'Ask on WhatsApp':'Add to bag';
   }
   function openProduct(id, flavour) {
