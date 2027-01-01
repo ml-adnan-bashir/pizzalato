@@ -171,3 +171,24 @@ dialog{padding:0;border:0;border-radius:13px;color:var(--ink);background:var(--p
 #food-reel{object-fit:contain;object-position:center;background:#b31c28}
 .wide-photo .expand-food svg{bottom:auto;top:3px;right:5px;width:clamp(19px,11%,33px);padding:1.5%}
 .wide-photo .deal-badge{top:3px;left:5px}
+
+/* Keep the delivery line in reach, including above the sticky menu tabs. */
+.hotline{background:var(--yellow)}
+.hotline .location-line{min-height:44px;color:var(--ink);font-size:14px;font-weight:600}
+.hotline a{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:44px;font-size:14px;color:var(--ink);font-weight:650;white-space:nowrap}
+.hotline a svg{stroke:currentColor;width:19px;height:19px;stroke-linejoin:round}
+.hotline a b{font-size:20px;letter-spacing:.015em;margin:0;font-weight:850}
+.hotline a:is(:hover,:focus-visible) b{text-decoration:underline;text-underline-offset:3px}
+html{scroll-padding-top:148px}
+.category-shell{top:131px}
+main#home{padding-top:16px}
+@media(max-width:650px){
+ .hotline .location-line>span{display:none}
+ .hotline a{width:100%}
+ html{scroll-padding-top:193px}
+ .category-shell{top:176px}
+}
+@media(max-width:360px){
+ .hotline a{font-size:13px;gap:6px}
+ .hotline a b{font-size:18px}
+}
