@@ -12,6 +12,9 @@
   const count = value => Math.max(1, Math.min(20, Math.floor(Number(value) || 1)));
   const productDialog = $('#product-dialog'), cartDialog = $('#cart-dialog');
   const photo = (key, className, alt) => window.foodPhoto(key, className || '', alt || 'Pizzalato food');
+  document.querySelectorAll('[data-category-photo]').forEach(element=>{
+    element.innerHTML=photo(element.dataset.categoryPhoto,'',element.dataset.photoAlt || 'Pizzalato food');
+  });
 
   function normalSelection(item, variant, choices, extras) {
     if (!Number.isInteger(variant) || !item.variants[variant]) variant = 0;
@@ -61,9 +64,9 @@
   }
   function priceMarkup(item) {return `${item.variants.length>1?'<small>From </small>':''}${money(item.variants[0][1])}`;}
   function card(item, featured=false) {
-    return `<article class="${featured?'featured-card':'product-card'}"${item.photo==='express'?' data-format="wide"':''}>${imageMarkup(item)}<div class="${featured?'featured-card-body':'product-card-body'}"><h3>${esc(item.name)}</h3><p>${esc(item.desc)}</p>${item.note?`<p class="card-note">${esc(item.note)}</p>`:''}<div class="card-bottom"><strong class="price">${priceMarkup(item)}</strong><button class="card-add" type="button" data-product="${esc(item.id)}" aria-label="Choose ${esc(item.name)}">${item.inquiryOnly?'Enquire':'Choose'}<span aria-hidden="true">+</span></button></div></div></article>`;
+    return `<article class="${featured?'featured-card':'product-card'}"${item.photo==='express'?' data-format="wide"':''}>${imageMarkup(item)}<div class="${featured?'featured-card-body':'product-card-body'}"><h3>${esc(item.name)}</h3><p>${esc(item.desc)}</p>${item.note?`<p class="card-note">${esc(item.note)}</p>`:''}<div class="card-bottom"><strong class="price">${priceMarkup(item)}</strong><button class="card-add" type="button" data-product="${esc(item.id)}" aria-label="Choose ${esc(item.name)}">${item.inquiryOnly?'Enquire':item.cat==='Deals'?'Choose deal':'Choose'}<span aria-hidden="true">+</span></button></div></div></article>`;
   }
-  $('#featured-deals').innerHTML=['double-delight','family-deal','pizzalato-express'].map(id=>card(byId.get(id),true)).join('');
+  $('#featured-deals').innerHTML=['small-pizza-feast','double-delight','family-deal','pizzalato-express'].map(id=>card(byId.get(id),true)).join('');
   const spotlights={Pizzas:['pizza','Pizza, your way.','Choose your favourite flavour, size and extras.'],Burgers:['burger','Big burger energy.','Choose a burger and make it yours.'],Starters:['wings','Start with something good.','Wings, garlic bread and more to share.'],Sides:['fries','A little on the side.','Fries, chicken and your favourite extras.'],Drinks:['pepsi','Better together.','Add a chilled drink to your order.']};
   function renderMenu() {
     $('#categories').innerHTML=categories.map(name=>`<button type="button" data-category="${esc(name)}" aria-pressed="${name===category}">${esc(name)}</button>`).join('');
@@ -136,8 +139,18 @@
     renderCart();productDialog.close();toast(selection.p.name+' added to your bag.');
   }
   function openCart(){renderCart();if(!cartDialog.open)cartDialog.showModal();}
+  function syncOrderMode(mode) {
+    if(!['delivery','takeaway'].includes(mode))return;
+    $('#order-mode').value=mode;
+    const delivery=mode==='delivery';
+    $('#address-wrap').hidden=!delivery;$('#customer-address').required=delivery;
+    document.querySelectorAll('[data-order-mode]').forEach(button=>{
+      button.setAttribute('aria-pressed',String(button.dataset.orderMode===mode));
+    });
+  }
   document.addEventListener('click',event=>{
     const button=event.target.closest('button,a');if(!button)return;
+    if(button.dataset.orderMode)return syncOrderMode(button.dataset.orderMode);
     if(button.dataset.product) return openProduct(button.dataset.product);
     if(button.dataset.category) {
       if(!categories.includes(button.dataset.category))return;
@@ -176,9 +189,7 @@
   $('#cart-button').addEventListener('click',openCart);
   $('#mobile-bag').addEventListener('click',openCart);
   $('#menu-search').addEventListener('input',event=>{query=event.target.value;renderMenu();});
-  $('#order-mode').addEventListener('change',()=>{
-    const delivery=$('#order-mode').value==='delivery';$('#address-wrap').hidden=!delivery;$('#customer-address').required=delivery;
-  });
+  $('#order-mode').addEventListener('change',()=>syncOrderMode($('#order-mode').value));
   $('#cart-form').addEventListener('submit',event=>{
     event.preventDefault();if(!cart.length||!event.currentTarget.reportValidity())return;
     const delivery=$('#order-mode').value==='delivery';
@@ -190,5 +201,5 @@
     window.open(whatsapp+encodeURIComponent(message),'_blank','noopener,noreferrer');
   });
   for(const dialog of [productDialog,cartDialog])dialog.addEventListener('click',event=>{if(event.target===dialog){const r=dialog.getBoundingClientRect();if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom)dialog.close();}});
-  renderMenu();renderCart();
+  renderMenu();renderCart();syncOrderMode($('#order-mode').value);
 })();

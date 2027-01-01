@@ -42,7 +42,7 @@
     return `<svg class="photo-view product-cutout ${escape(className)}" viewBox="${x} ${y} ${cw} ${ch}" role="img" aria-label="${escape(alt)}" preserveAspectRatio="${key==='pizza'||key==='delight'?'xMidYMid slice':'xMidYMid meet'}"><defs><clipPath id="${clipId}">${shape}</clipPath></defs><image clip-path="url(#${clipId})" href="assets/photos/${file}" width="${w}" height="${h}" /></svg>`;
   };
   const hero=document.getElementById('hero-food');
-  if(hero)hero.innerHTML=window.foodPhoto('pizza','','Pizzalato pizza');
+  if(hero)hero.innerHTML=window.foodPhoto('family','','Pizzalato Family Deal');
   const heroPepsi=document.getElementById('hero-pepsi-photo');
-  if(heroPepsi)heroPepsi.innerHTML=window.foodPhoto('pepsi-small','','Pepsi 345 ml');
+  if(heroPepsi)heroPepsi.innerHTML=window.foodPhoto('pepsi-large','','Pepsi 1.5 L');
 })();

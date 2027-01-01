@@ -27,3 +27,7 @@ The single Sound on / Sound off control starts the original tabla/dhol percussio
 `analytics.js` records trusted clicks across the restaurant page, including menu, bag and sound controls. Events go to the existing portfolio collector as interactions (`kind: link`) and increase its shared all-time total without changing unique-visitor counts. Input-label duplicates are suppressed and retries reuse event IDs.
 
 Only a random event ID, the Pizzalato page path and a fixed interaction label are sent. No form values, clicked text, query strings, fragments, cookies or persistent visitor IDs are included.
+
+## January 2027 chain-style layout
+
+The storefront uses a compact delivery/takeaway order bar, a Family Deal campaign hero, six photographic category shortcuts, four featured deals, and a Midnight Pizza campaign. The visual hierarchy is informed by the official Papa Johns Pakistan, McDonald’s Pakistan and KFC Pakistan websites; all logos, food imagery and offer copy remain Pizzalato’s own. Product silhouettes still display the unchanged original photographs. Delivery/takeaway buttons synchronize with the bag form, and all existing prices and ordering rules remain in `menu.js` and `storefront.js`.
