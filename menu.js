@@ -89,8 +89,30 @@
   deal('new-year-two-patty', 'Two Patty Burgers', 'Two patty burgers and a regular Pepsi.', 600, 'burger');
   deal('new-year-two-zinger', 'Two Zinger Burgers', 'Two zinger burgers and a regular Pepsi.', 800, 'burger');
   const dealPhotos = {'double-treat':'double','family-deal':'family','small-pizza-feast':'small','medium-pizza-feast':'medium','large-pizza-feast':'large','burger-feast-1':'burger','burger-feast-2':'burger','burger-feast-3':'burger','platter-treat':'wings','new-year-patty':'patty','new-year-zinger':'burger','new-year-two-patty':'patty','new-year-two-zinger':'burger'};
+  // Product photographs from this restaurant's verified Foodpanda menu.
+  const originalPhotoIds = new Set([
+    'oven-baked-wings','chicken-spin-rolls','garlic-bread','garlic-bread-supreme',
+    'special-zingalato','chicken-patty','crunchy-chicken','double-stacker',
+    'chicken-boti','grilled-chicken','matka-pizza','crown-crust',
+    'chicken-tikka','chicken-fajita','cheese-lover','veggie-lover',
+    'beef-pepperoni','bbq-chicken','saucy-ranch','ringo-kabab',
+    'creamy-melt','fajita-sicilion','malai-boti','alfredo-pasta',
+    'chicken-crunchy-pasta','chicken-roll-paratha','fried-chicken','chicken-nuggets',
+    'crispy-wings','plain-fries','masala-fries','garlic-mayo-fries',
+    'loaded-fries',
+  ]);
+  const variantPhotos = {
+    'chicken-roll-paratha':['original-chicken-roll-paratha','original-chicken-roll-paratha-cheese'],
+    'chicken-shawarma':['original-arabic-chicken-shawarma','original-chicken-cheese-shawarma']
+  };
   for (const item of menu) {
     if (dealPhotos[item.id]) item.photo = dealPhotos[item.id];
+    if (originalPhotoIds.has(item.id)) item.photo = 'original-' + item.id;
+    if (item.id === 'seekh-kabab') item.photo = 'original-seekh-kabab-pizza';
+    if (variantPhotos[item.id]) {
+      item.variantPhotos = variantPhotos[item.id];
+      item.photo = item.variantPhotos[0];
+    }
     if (item.id.startsWith('new-year-')) item.badge = 'New Year deal';
   }
   window.MENU = menu;

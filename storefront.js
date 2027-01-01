@@ -53,9 +53,10 @@
     }
   } catch { /* An unavailable bag never prevents browsing or ordering. */ }
 
-  function imageMarkup(item) {
-    if (!item.photo) return '';
-    return `<div data-photo="${esc(item.photo)}" class="deal-photo ${item.photo==='express'?'wide-photo':''}">${photo(item.photo,'',item.name)}${item.badge?`<span class="deal-badge">${esc(item.badge)}</span>`:''}</div>`;
+  function imageMarkup(item, variant=0) {
+    const photoKey=item.variantPhotos?.[variant] || item.photo;
+    if (!photoKey) return '';
+    return `<div data-photo="${esc(photoKey)}" class="deal-photo ${photoKey==='express'?'wide-photo':''}">${photo(photoKey,'',item.name)}${item.badge?`<span class="deal-badge">${esc(item.badge)}</span>`:''}</div>`;
   }
   function priceMarkup(item) {return `${item.variants.length>1?'<small>From </small>':''}${money(item.variants[0][1])}`;}
   function card(item, featured=false) {
@@ -73,7 +74,7 @@
     const showSpotlight=!term && category!=='Deals' && !!spotlight;
     $('#category-spotlight').hidden=!showSpotlight;
     if(showSpotlight) $('#category-spotlight').innerHTML=`${photo(spotlight[0],'',spotlight[1])}<div><h3>${esc(spotlight[1])}</h3><p>${esc(spotlight[2])}</p></div>`;
-    $('#products').classList.toggle('text-menu',!term && category!=='Deals');
+    $('#products').classList.toggle('text-menu',!found.some(item=>item.photo));
     $('#products').innerHTML=found.length?found.map(item=>card(item)).join(''):`<p class="menu-empty">No items found. Try another flavour or clear your search.</p>`;
   }
 
@@ -157,6 +158,7 @@
       const variant=Number(button.dataset.variant);if(!selection.p.variants[variant])return;
       selection.variant=variant;$('#product-options').innerHTML=optionMarkup();
       $('#product-desc').textContent=selection.p.variantDescriptions?.[variant]||selection.p.desc;
+      if(selection.p.variantPhotos)$('#product-image').innerHTML=imageMarkup(selection.p,variant);
       if(selection.p.id==='pepsi')$('#product-image').innerHTML=photo(variant===0?'pepsi-small':'pepsi-large','',selection.p.variants[variant][0]+' Pepsi');
       updateProductPrice();$('#product-options').querySelector(`[data-variant="${variant}"]`)?.focus();return;
     }
