@@ -8,7 +8,7 @@ GitHub Pages publishes the repository root from `main`. Keep `CNAME` as `pizzala
 
 `index.html` and `full-site.html` provide the same restaurant homepage. Update both together. Layout lives in `storefront.css`; menu data in `menu.js`; ordering in `storefront.js`; photo crops in `photos.js`. The original site is preserved in the `full-site-backup` branch, and older assets remain available in repository history.
 
-The January 2027 redesign uses the owner's supplied promotional photographs without modifying the original image files. `photos.js` displays selected regions through SVG viewports. Pepsi packshots are real product photos. See `assets/photos/SOURCES.md` for provenance. No generated food imagery is used in the redesigned storefront.
+The January 2027 redesign retains the owner's original promotional photographs and uses edited derivatives for the storefront. With the owner's approval, the food was retouched and composited into softly lit tabletop scenes to clean up harsh cutout edges and add natural contact shadows. These derivatives are AI-assisted edits, not unchanged source pixels. `photos.js` displays individual scenes through isolated rectangular viewports. Standalone Pepsi packshots remain original retailer product photos. See `assets/photos/SOURCES.md` for provenance.
 
 Prices and bundle contents follow the supplied posters. Midnight deals state their 10:30 PM start, but no unverified closing time is assumed; they use a WhatsApp availability inquiry. The one-metre Express pizza is dine-in only and also uses an inquiry instead of entering the delivery bag. Keep these restrictions when updating menu data.
 
@@ -30,4 +30,4 @@ Only a random event ID, the Pizzalato page path and a fixed interaction label ar
 
 ## January 2027 chain-style layout
 
-The storefront uses a compact delivery/takeaway order bar, a Family Deal campaign hero, six photographic category shortcuts, four featured deals, and a Midnight Pizza campaign. The visual hierarchy is informed by the official Papa Johns Pakistan, McDonald’s Pakistan and KFC Pakistan websites; all logos, food imagery and offer copy remain Pizzalato’s own. Product silhouettes still display the unchanged original photographs. Delivery/takeaway buttons synchronize with the bag form, and all existing prices and ordering rules remain in `menu.js` and `storefront.js`.
+The storefront uses a compact delivery/takeaway order bar, a Family Deal campaign hero, six photographic category shortcuts, four featured deals, and a Midnight Pizza campaign. The visual hierarchy is informed by the official Papa Johns Pakistan, McDonald’s Pakistan and KFC Pakistan websites; Pizzalato retains its own branding, source food photographs and offers. Full photographic scenes replace the earlier silhouette masks. Delivery/takeaway buttons synchronize with the bag form, and all existing prices and ordering rules remain in `menu.js` and `storefront.js`.

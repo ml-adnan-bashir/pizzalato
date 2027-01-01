@@ -55,12 +55,7 @@
 
   function imageMarkup(item) {
     if (!item.photo) return '';
-    let pepsi='';
-    if (/Pepsi/i.test(item.desc)) {
-      const large=/1\.5\s*L/i.test(item.desc);
-      pepsi=photo(large?'pepsi-large':'pepsi-small','pepsi-pair',large?'Pepsi 1.5 L':'Pepsi 345 ml');
-    }
-    return `<div data-photo="${esc(item.photo)}" class="deal-photo ${item.photo==='express'?'wide-photo':''}">${photo(item.photo,'',item.name)}${pepsi}${item.badge?`<span class="deal-badge">${esc(item.badge)}</span>`:''}</div>`;
+    return `<div data-photo="${esc(item.photo)}" class="deal-photo ${item.photo==='express'?'wide-photo':''}">${photo(item.photo,'',item.name)}${item.badge?`<span class="deal-badge">${esc(item.badge)}</span>`:''}</div>`;
   }
   function priceMarkup(item) {return `${item.variants.length>1?'<small>From </small>':''}${money(item.variants[0][1])}`;}
   function card(item, featured=false) {
