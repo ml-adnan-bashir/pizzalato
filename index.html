@@ -7,14 +7,14 @@
   <meta name="description" content="Pizza, burgers and meal deals from Pizzalato, Chakri Road, Rawalpindi. Explore the menu, build your bag and order on WhatsApp.">
   <meta property="og:title" content="Pizzalato | Pizza, burgers &amp; deals">
   <meta property="og:description" content="Your pizza plans, sorted. Discover Pizzalato deals, pizzas and burgers in Rawalpindi.">
-  <meta property="og:image" content="https://pizzalato.pk/assets/photos/60608.webp">
+  <meta property="og:image" content="https://pizzalato.pk/assets/photos/original-bbq-chicken.jpg">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://pizzalato.pk/">
   <link rel="canonical" href="https://pizzalato.pk/">
   <title>Pizzalato | Pizza, burgers & deals in Rawalpindi</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="storefront.css?v=20270101-originals">
+  <link rel="stylesheet" href="storefront.css?v=20270101-coke-v2">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Restaurant", "name": "Pizzalato", "url": "https://pizzalato.pk/", "image": "https://pizzalato.pk/assets/photos/60615.webp", "telephone": "+92-348-2126376", "address": {"@type": "PostalAddress", "streetAddress": "Lower Ground, Fazal Plaza, Chakri Road", "addressLocality": "Rawalpindi", "addressRegion": "Punjab", "addressCountry": "PK"}, "hasMenu": "https://pizzalato.pk/#menu"}</script>
 </head>
 <body data-page="restaurant">
@@ -36,11 +36,17 @@
       <div class="hero-copy">
         <span class="eyebrow light">THE PIZZALATO FAMILY DEAL</span>
         <h1 id="hero-title">FEED THE<br>WHOLE <em>CREW.</em></h1>
-        <p>1 XL pizza · 4 patty burgers · large fries<br>4 garlic bread · 1.5 L Pepsi</p>
+        <p>1 XL pizza · 4 patty burgers · large fries<br>4 garlic bread · 1.5 L Coca-Cola</p>
         <div class="hero-order"><strong><small>Rs.</small> 4,499</strong><button class="button button-yellow" type="button" data-product="family-deal">Order this deal <span aria-hidden="true">↗</span></button></div>
         <a class="hero-secondary" href="#menu">Explore the full menu <span aria-hidden="true">→</span></a>
       </div>
-      <div class="hero-visual" aria-hidden="true"><div id="hero-food" class="hero-food"></div></div>
+      <div class="hero-visual">
+        <div id="hero-food" class="hero-food" aria-hidden="true"></div>
+        <video id="food-reel" muted loop playsinline preload="none" aria-label="Pizzalato pizzas, crunchy chicken, wings and Coca-Cola on Chakri Road" src="assets/pizzalato.mp4"></video>
+        <button type="button" class="reel-toggle" id="reel-toggle" aria-controls="food-reel" aria-label="Play video" hidden>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="play" d="M6 3v18l15-9z"/><path class="pause" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg>
+        </button>
+      </div>
     </section>
     <section class="explore-section wrap" aria-labelledby="explore-title">
       <div class="section-heading"><h2 id="explore-title">Explore the menu</h2><a class="text-link" href="#menu">View full menu <span aria-hidden="true">→</span></a></div>
@@ -50,7 +56,7 @@
         <a href="#menu" data-category="Deals"><span class="category-image" data-category-photo="family" aria-hidden="true"></span><strong>Meal deals</strong></a>
         <a href="#menu" data-category="Starters"><span class="category-image" data-category-photo="wings" aria-hidden="true"></span><strong>Starters</strong></a>
         <a href="#menu" data-category="Sides"><span class="category-image" data-category-photo="fries" aria-hidden="true"></span><strong>Fries &amp; sides</strong></a>
-        <a href="#menu" data-category="Drinks"><span class="category-image drink-category" data-category-photo="pepsi-small" aria-hidden="true"></span><strong>Drinks</strong></a>
+        <a href="#menu" data-category="Drinks"><span class="category-image drink-category" data-category-photo="coke-small" aria-hidden="true"></span><strong>Drinks</strong></a>
       </div>
     </section>
     <section class="section deals-section" id="deals" aria-labelledby="deals-heading"><div class="wrap">
@@ -72,8 +78,19 @@
       </div>
     </section>
     <section class="visit-section wrap" id="visit" aria-labelledby="visit-title">
-      <div class="venue-photo"><img src="assets/photos/60615.webp" width="1536" height="1152" alt="Inside Pizzalato, with the illuminated Pizzalato sign and neon wings" loading="lazy"></div>
-      <div class="visit-copy"><span class="eyebrow">DINE IN · TAKE AWAY · DELIVERY</span><h2 id="visit-title">Your neighbourhood<br>pizza spot.</h2><p>Bring your people. Find your favourite corner.<br>We’re right here on Chakri Road.</p><address>Lower Ground, Fazal Plaza<br>Chakri Road, Rawalpindi</address><div class="visit-actions"><a class="button button-red" href="https://www.google.com/maps/search/?api=1&amp;query=Lower+Ground+Fazal+Plaza+Chakri+Road+Rawalpindi" target="_blank" rel="noopener">Get directions</a><a class="text-link" href="tel:+923482126376">Call 0348 2126376</a></div></div>
+      <div class="venue-strip">
+        <button type="button" aria-label="View Pizzalato entrance"><img src="assets/venue/entrance.jpg" width="1536" height="1152" alt="Pizzalato’s red sign above the glass entrance" loading="lazy"></button>
+        <button type="button" aria-label="View dining area"><img src="assets/venue/dining.jpg" width="1536" height="1229" alt="Dining booths under the illuminated blue ceiling" loading="lazy"></button>
+        <button type="button" aria-label="View neon wings"><img src="assets/photos/60615.webp" width="1536" height="1152" alt="Neon wings inside Pizzalato" loading="lazy"></button>
+        <button type="button" aria-label="View the storefront"><img src="assets/venue/exterior.jpg" width="1536" height="1229" alt="The restaurant entrance below the colourful arch at Fazal Plaza" loading="lazy"></button>
+      </div>
+      <dialog class="venue-viewer" id="venue-viewer" aria-label="Pizzalato photos">
+        <button type="button" aria-label="Close photo" class="close-button">×</button>
+        <img alt="">
+        <button type="button" aria-label="Previous photo" class="previous">‹</button>
+        <button type="button" aria-label="Next photo" class="next">›</button>
+      </dialog>
+      <div class="visit-copy"><span class="eyebrow">DINE IN · TAKE AWAY · DELIVERY</span><h2 id="visit-title">Your neighbourhood pizza spot.</h2><address>Lower Ground, Fazal Plaza, Chakri Road, Rawalpindi</address><div class="visit-actions"><a class="button button-red" href="https://www.google.com/maps/search/?api=1&amp;query=Lower+Ground+Fazal+Plaza+Chakri+Road+Rawalpindi" target="_blank" rel="noopener">Get directions</a><a class="text-link" href="tel:+923482126376">Call 0348 2126376</a></div></div>
     </section>
     <section class="last-call"><div class="wrap"><h2>Great plans start with pizza.</h2><a class="button button-yellow" href="#menu">Let’s order</a></div></section>
   </main>
@@ -91,9 +108,10 @@
     <form id="cart-form"><div class="subtotal"><span>Subtotal</span><strong id="cart-subtotal">Rs. 0</strong></div><label for="order-mode">How would you like it?</label><select id="order-mode"><option value="delivery">Home delivery</option><option value="takeaway">Takeaway</option></select><label for="customer-name">Your name</label><input id="customer-name" autocomplete="name" maxlength="80" required><div id="address-wrap"><label for="customer-address">Delivery address</label><textarea id="customer-address" rows="2" autocomplete="street-address" maxlength="500" required></textarea></div><label for="order-notes">Anything else? <span class="optional">Optional</span></label><textarea id="order-notes" rows="2" maxlength="500" placeholder="Special requests or delivery instructions"></textarea><p class="checkout-note">Delivery charges and availability are confirmed on WhatsApp.</p><button id="checkout" class="button button-red" type="submit">Continue on WhatsApp</button></form>
   </dialog>
   <div id="toast" class="toast" role="status" hidden></div>
-  <script src="menu.js?v=20270101-originals" defer></script>
-  <script src="photos.js?v=20270101-originals" defer></script>
-  <script src="storefront.js?v=20270101-originals" defer></script>
+  <script src="menu.js?v=20270101-coke-v2" defer></script>
+  <script src="photos.js?v=20270101-coke-v2" defer></script>
+  <script src="storefront.js?v=20270101-coke-v2" defer></script>
+  <script src="media.js?v=20270101-coke-v2" defer></script>
   <script src="storefront-sound.js?v=20270101-1" defer></script>
   <script src="analytics.js?v=restaurant-2" defer></script>
   <script src="new-year-fireworks.js?v=2027-1" defer></script>

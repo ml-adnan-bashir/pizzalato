@@ -23,7 +23,7 @@ dialog{padding:0;border:0;border-radius:13px;color:var(--ink);background:var(--p
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.button:hover,.quick-categories>a:hover .category-image{transform:none}}
 
 /* Original restaurant photos retain their backgrounds and natural food edges. */
-.hero{background:#b31c28}
+.hero{background:#b31c28;overflow:clip}
 .hero-visual{overflow:hidden;background:#e9dbc9}
 .hero-visual::after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,#b31c28,transparent 20%)}
 .hero-food{position:absolute;inset:0;width:100%;height:100%;z-index:2}
@@ -71,3 +71,78 @@ dialog{padding:0;border:0;border-radius:13px;color:var(--ink);background:var(--p
 }
 
 .brand{width:max-content;justify-self:start}
+
+/* The first frame and reduced-motion fallback use the same split layout. */
+.hero-visual{background:#b31c28;clip-path:polygon(6% 0,100% 0,100% 100%,0 100%)}
+.hero-visual::after{display:none}
+#food-reel{position:absolute;inset:0;z-index:4;width:100%;height:100%;object-fit:cover;object-position:10% center;opacity:0;pointer-events:none}
+#food-reel.ready{opacity:1}
+.reel-toggle{position:absolute;bottom:13px;right:13px;z-index:5;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:white;border:1px solid #ffffffa6;background:#190e0bcc}
+.reel-toggle:hover{background:var(--red)}
+.reel-toggle .pause,.reel-toggle.playing .play{display:none}
+.reel-toggle.playing .pause{display:block}
+.deal-photo .original-photo,.category-image .original-photo,.hero-food .original-hero{filter:contrast(1.045) saturate(1.035)}
+.hero-food .original-hero,.deal-photo.with-drink>.original-photo{width:81%}
+.drink-panel{position:absolute;inset:0 0 0 auto;width:32%;display:flex;align-items:center;justify-content:center;overflow:hidden;isolation:isolate;background:linear-gradient(130deg,#fff 55%,#efeae5);clip-path:polygon(35% 0,100% 0,100% 100%,0 100%);z-index:2}
+.drink-panel .packshot{width:65%;height:89%;transform:translateX(13%) rotate(7deg);mix-blend-mode:multiply}
+.drink-panel.pair{width:39%;padding-left:7%}
+.drink-panel.pair .packshot{width:50%;height:83%;transform:rotate(6deg) translateY(-5%)}
+.drink-panel.pair .packshot+.packshot{transform:rotate(6deg) translateY(6%)}
+.deal-photo:has(>.packshot){background:#fff}
+.deal-photo>.photo-view.packshot,.product-dialog-photo>.deal-photo>.photo-view.packshot{padding:16px}
+.products:has(.deal-photo[data-photo^="coke-"]):has(.product-card:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr));max-width:830px}
+@media(min-width:901px) and (max-width:1100px){.hero{min-height:380px}.hero-copy{padding-block:29px}.hero h1{font-size:5.35vw}}
+@media(min-width:651px) and (max-width:900px){
+  .hero{grid-template-columns:43% 57%;min-height:0}
+  .hero h1{font-size:4.95vw}
+  .hero-copy{padding:25px 0 25px 21px}
+  .hero .eyebrow{font-size:9px}
+  .hero-order{margin-top:14px;gap:11px}
+  .hero-order>strong{font-size:26px}
+  .hero-order .button{padding:8px;min-height:40px;font-size:11px;gap:6px}
+  .hero-secondary{margin-top:12px}
+}
+@media(max-width:650px){
+  .hero-visual{aspect-ratio:3/2;clip-path:none}
+  .reel-toggle{bottom:8px;right:8px}
+  .products:has(.deal-photo[data-photo^="coke-"]):has(.product-card:nth-child(2):last-child){grid-template-columns:1fr}
+}
+
+/* Overlapping columns keep the diagonal gutters even at narrow widths. */
+.visit-section{display:flex;flex-direction:column;align-items:stretch;gap:27px}
+.venue-strip{display:flex;overflow:hidden;isolation:isolate;background:#fff;aspect-ratio:3.85;border-radius:12px;--slant:4.3%;--gutter:5px}
+.venue-strip button{display:block;position:relative;flex:0 0 28.5%;margin:0 0 0 calc(var(--gutter) - var(--slant));border:0;padding:0;background:#221a17;overflow:hidden;cursor:zoom-in;clip-path:polygon(15% 0,100% 0,85% 100%,0 100%)}
+.venue-strip button:first-child{margin:0;flex-basis:31%;clip-path:polygon(0 0,100% 0,86.2% 100%,0 100%)}
+.venue-strip button:last-child{flex:1;clip-path:polygon(17.7% 0,100% 0,100% 100%,0 100%)}
+.venue-strip img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 48%;filter:sepia(.11) contrast(1.06) saturate(.94) brightness(1.06);transition:transform .45s}
+.venue-strip button:first-child img{object-position:0 42%}
+.venue-strip button:nth-child(3) img{object-position:18% 46%}
+.venue-strip button:last-child img{object-position:40% 45%}
+.venue-strip button:is(:hover,:focus-visible) img{transform:scale(1.055)}
+.venue-strip button:focus-visible::after{content:"";position:absolute;inset:5px 18%;border:3px solid white;box-shadow:0 0 0 2px #1e1c19;border-radius:5px}
+.visit-copy{display:grid;grid-template-columns:1fr auto;align-items:center;gap:9px 24px}
+.visit-copy .eyebrow,.visit-copy address{margin:0}
+.visit-copy h2,.visit-copy address,.visit-copy .eyebrow{grid-column:1}
+.visit-actions{grid-column:2;grid-row:1 / 4;margin:0}
+.venue-viewer{background:#171313;border:0;padding:0;max-width:94vw;max-height:92svh;border-radius:10px;overflow:hidden}
+.venue-viewer::backdrop{background:#100d0deb}
+.venue-viewer img{width:auto;height:auto;max-width:94vw;max-height:92svh}
+.venue-viewer button{position:absolute;display:grid;place-items:center;height:44px;width:44px;background:#171313da;color:white;border:1px solid #ffffff66;border-radius:50%;font-size:32px;line-height:1;top:calc(50% - 22px);padding:0 0 4px}
+.venue-viewer .previous{left:10px}
+.venue-viewer .next{right:10px}
+.venue-viewer .close-button{top:10px;right:10px;font-size:24px;padding:0}
+@media(max-width:900px){
+  .visit-copy{display:block}
+  .visit-copy h2,.visit-copy address{margin-top:10px}
+  .visit-actions{margin-top:20px}
+  .venue-strip{aspect-ratio:3.2;--gutter:3px}
+}
+@media(max-width:650px){
+  .venue-strip{aspect-ratio:2.1;--gutter:2px}
+  .venue-strip button{flex-basis:37%;clip-path:polygon(12% 0,100% 0,88% 100%,0 100%)}
+  .venue-strip button:first-child{flex-basis:39%;clip-path:polygon(0 0,100% 0,89% 100%,0 100%)}
+  .venue-strip button:first-child img{object-position:15% 50%}
+  .venue-strip button:nth-child(3){flex:1;clip-path:polygon(13.5% 0,100% 0,100% 100%,0 100%)}
+  .venue-strip button:last-child{display:none}
+  .venue-strip button:nth-child(3) img{object-position:28% 50%}
+}

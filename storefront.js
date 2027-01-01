@@ -33,7 +33,8 @@
   function selectionLabel(config) {
     return [config.p.variants.length > 1 ? config.p.variants[config.variant][0] : '',
       ...config.choices.map((choice,i)=>config.p.choices[i].label+': '+choice),
-      ...config.extras.map(i=>config.p.addons[i][0])].filter(Boolean).join(' · ');
+      ...config.extras.map(i=>config.p.addons[i][0]),
+      config.p.drink ? config.p.drink+' Coca-Cola' : ''].filter(Boolean).join(' · ');
   }
   function lineFor(config, qty) {
     return {key:selectionKey(config),id:config.p.id,label:selectionLabel(config),qty:count(qty),price:unitPrice(config)};
@@ -56,17 +57,19 @@
   function imageMarkup(item, variant=0) {
     const photoKey=item.variantPhotos?.[variant] || item.photo;
     if (!photoKey) return '';
-    return `<div data-photo="${esc(photoKey)}" class="deal-photo ${photoKey==='express'?'wide-photo':''}">${photo(photoKey,'',item.name)}${item.badge?`<span class="deal-badge">${esc(item.badge)}</span>`:''}</div>`;
+    const beverage=item.drink ? (item.drink==='1.5 L'?'coke-large':'coke-small') : '';
+    const drinkMarkup=beverage ? window.drinkPanel(beverage,item.drink.startsWith('2 ×')) : '';
+    return `<div data-photo="${esc(photoKey)}" class="deal-photo ${beverage?'with-drink':''} ${photoKey==='express'?'wide-photo':''}">${photo(photoKey,'',item.name)}${drinkMarkup}${item.badge?`<span class="deal-badge">${esc(item.badge)}</span>`:''}</div>`;
   }
   function priceMarkup(item) {return `${item.variants.length>1?'<small>From </small>':''}${money(item.variants[0][1])}`;}
   function card(item, featured=false) {
     return `<article class="${featured?'featured-card':'product-card'}"${item.photo==='express'?' data-format="wide"':''}>${imageMarkup(item)}<div class="${featured?'featured-card-body':'product-card-body'}"><h3>${esc(item.name)}</h3><p>${esc(item.desc)}</p>${item.note?`<p class="card-note">${esc(item.note)}</p>`:''}<div class="card-bottom"><strong class="price">${priceMarkup(item)}</strong><button class="card-add" type="button" data-product="${esc(item.id)}" aria-label="Choose ${esc(item.name)}">${item.inquiryOnly?'Enquire':item.cat==='Deals'?'Choose deal':'Choose'}<span aria-hidden="true">+</span></button></div></div></article>`;
   }
   $('#featured-deals').innerHTML=['small-pizza-feast','double-delight','family-deal','pizzalato-express'].map(id=>card(byId.get(id),true)).join('');
-  const spotlights={Pizzas:['pizza','Pizza, your way.','Choose your favourite flavour, size and extras.'],Burgers:['burger','Big burger energy.','Choose a burger and make it yours.'],Starters:['wings','Start with something good.','Wings, garlic bread and more to share.'],Sides:['fries','A little on the side.','Fries, chicken and your favourite extras.'],Drinks:['pepsi','Better together.','Add a chilled drink to your order.']};
+  const spotlights={Pizzas:['pizza','Pizza, your way.','Choose your favourite flavour, size and extras.'],Burgers:['burger','Big burger energy.','Choose a burger and make it yours.'],Starters:['wings','Start with something good.','Wings, garlic bread and more to share.'],Sides:['fries','A little on the side.','Fries, chicken and your favourite extras.'],Drinks:['coke-large','Coca-Cola','345 ml or 1.5 L']};
   function renderMenu() {
     $('#categories').innerHTML=categories.map(name=>`<button type="button" data-category="${esc(name)}" aria-pressed="${name===category}">${esc(name)}</button>`).join('');
-    const term=query.trim().toLowerCase();
+    const term=query.trim().toLowerCase().replace(/\bcoke\b|coca\s*cola/g,'coca-cola');
     const found=menu.filter(item=>(term || item.cat===category) && (!term || `${item.name} ${item.cat} ${item.desc}`.toLowerCase().includes(term)));
     $('#menu-category-title').textContent=term?'Search results':category;
     $('#product-count').textContent=`${found.length} ${found.length===1?'item':'items'}`;
@@ -98,9 +101,8 @@
     $('#product-desc').textContent=item.variantDescriptions?.[0]||item.desc;
     $('#product-note').hidden=!item.note;
     $('#product-note').textContent=item.note||'';
-    $('#product-image').hidden=!item.photo && item.cat!=='Drinks';
-    $('#product-image').innerHTML=item.photo?imageMarkup(item):item.id==='pepsi'?photo('pepsi-small','','Pepsi 345 ml'):'';
-    if(item.cat==='Drinks'&&item.id!=='pepsi') $('#product-image').hidden=true;
+    $('#product-image').hidden=!item.photo;
+    $('#product-image').innerHTML=imageMarkup(item);
     $('#product-options').innerHTML=optionMarkup();
     $('#product-quantity').value=1;
     updateProductPrice();
@@ -159,7 +161,6 @@
       selection.variant=variant;$('#product-options').innerHTML=optionMarkup();
       $('#product-desc').textContent=selection.p.variantDescriptions?.[variant]||selection.p.desc;
       if(selection.p.variantPhotos)$('#product-image').innerHTML=imageMarkup(selection.p,variant);
-      if(selection.p.id==='pepsi')$('#product-image').innerHTML=photo(variant===0?'pepsi-small':'pepsi-large','',selection.p.variants[variant][0]+' Pepsi');
       updateProductPrice();$('#product-options').querySelector(`[data-variant="${variant}"]`)?.focus();return;
     }
     if(button.hasAttribute('data-remove')) {const index=Number(button.dataset.remove);cart.splice(index,1);renderCart();($('#cart-items').querySelector(`[data-remove="${Math.min(index,cart.length-1)}"]`)||$('[data-close-cart]')).focus();return;}

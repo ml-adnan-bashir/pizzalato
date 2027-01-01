@@ -13,16 +13,20 @@ These are the restaurant's published menu assets. Some include promotional lette
 
 The promotional images `60607.webp`–`60616.webp` were supplied by the restaurant owner on 1 January 2027 and are unchanged. Meal-deal images and the Family Deal hero use rectangular food-area crops. The official Pizzalato wordmark in the header and footer is a crop of `60614.webp`. The restaurant interior photograph is `60615.webp`.
 
-Bundle contents and prices remain defined in `menu.js`, as supplied by the owner. Promotional photographs may show fewer pieces than the listed bundle. The source posters show generic branded soft-drink bottles; the menu specifies Pepsi as requested by the owner.
+Bundle contents and prices remain defined in `menu.js`, as supplied by the owner. Promotional photographs may show fewer pieces than the listed bundle. The storefront crops out the old bottles and displays Coca-Cola in a separate angled panel alongside the food.
 
-## Pepsi product photographs
+## Venue and product reel
 
-Standalone Pepsi product photographs are unchanged retailer packshots from Al-Fatah:
+The restaurant supplied the entrance (`1798775006401.jpg`), dining room (`1000000115.jpg`), neon wings (`60615.webp`) and exterior (`1000000116.jpg`). CSS adds warmth and contrast to the gallery. The full-size viewer uses the original files.
 
-- `pepsi-345ml.jpg`: https://alfatah.pk/products/pepsi-bottle-345-ml
-- `pepsi-1500ml.jpg`: https://alfatah.pk/products/pepsi-bottle-1-5-ltr
+The silent `assets/pizzalato.mp4` reel combines excerpts of the restaurant's `1000000118.mp4` with the cheese pull (`1000000117.jpg`), Matka pizza (`1000000114.jpg` and `1000000113.png`), a Family Deal crop, menu photos and Coca-Cola imagery. The edit includes colour adjustments, camera moves, captions and diagonal transitions.
 
-The corresponding serving size is shown when a Pepsi variant is selected. All active assets are self-hosted for reliable loading.
+## Coca-Cola photographs
+
+- [345 ml bottle, Kiryana](https://kiryana.store/product/coca-cola-345-ml-cold-drink-bottle-cold-drinks-rs-80-6iayC3) — `coca-cola-345ml.webp`
+- [1.5 L bottle, Al-Fatah](https://alfatah.pk/products/coca-cola-bottle-1-5-ltr-2) — `coca-cola-1500ml.jpg`
+
+The size selector switches between the two retailer photographs. The website serves the files locally.
 
 ## Earlier derivatives
 

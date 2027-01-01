@@ -8,7 +8,9 @@ GitHub Pages publishes the repository root from `main`. Keep `CNAME` as `pizzala
 
 `index.html` and `full-site.html` provide the same restaurant homepage. Update both together. Layout lives in `storefront.css`; menu data in `menu.js`; ordering in `storefront.js`; photo crops in `photos.js`. The original site is preserved in the `full-site-backup` branch, and older assets remain available in repository history.
 
-The January 2027 redesign retains the owner's original promotional photographs and uses edited derivatives for the storefront. With the owner's approval, the food was retouched and composited into softly lit tabletop scenes to clean up harsh cutout edges and add natural contact shadows. These derivatives are AI-assisted edits, not unchanged source pixels. `photos.js` displays individual scenes through isolated rectangular viewports. Standalone Pepsi packshots remain original retailer product photos. See `assets/photos/SOURCES.md` for provenance.
+The January 2027 storefront uses the restaurant's original menu photographs and promotional images. CSS crops and colour filters leave the source files intact. Meal deals show Coca-Cola alongside the food. See `assets/photos/SOURCES.md` for credits.
+
+`media.js` handles the silent product reel and venue gallery. The reel pauses off screen or when the tab is hidden. Visitors with reduced motion or data saving enabled get a still image with a play button. The gallery shows four slanted panels on desktop and three on phones. All four photos are available in the viewer with previous and next controls, arrow keys and Escape.
 
 Prices and bundle contents follow the supplied posters. Midnight deals state their 10:30 PM start, but no unverified closing time is assumed; they use a WhatsApp availability inquiry. The one-metre Express pizza is dine-in only and also uses an inquiry instead of entering the delivery bag. Keep these restrictions when updating menu data.
 

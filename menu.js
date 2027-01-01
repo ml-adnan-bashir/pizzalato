@@ -10,14 +10,14 @@
 
   const flavours = ['Chicken Tikka', 'Chicken Fajita', 'Cheese Lover', 'Veggie Lover'];
   const flavour = (label = 'Pizza flavour') => ({label, options:flavours});
-  deal('double-treat', 'Double Treat', 'Two medium pizzas, four pieces of garlic bread and a chilled 1.5 L Pepsi.', 2699, 'double-treat', [flavour('First pizza'), flavour('Second pizza')]);
-  deal('family-deal', 'Family Deal', 'An XL pizza, four chicken patty burgers, large fries, four pieces of garlic bread and a 1.5 L Pepsi.', 4499, 'family-deal', [flavour()]);
-  deal('small-pizza-feast', 'Small Pizza Feast', 'One small pizza, two pieces of garlic bread and a chilled 345 ml Pepsi.', 699, 'pizza-feast', [flavour()]);
-  deal('medium-pizza-feast', 'Medium Pizza Feast', 'One medium pizza, two pieces of garlic bread and two 345 ml Pepsis.', 1549, 'pizza-feast', [flavour()]);
-  deal('large-pizza-feast', 'Large Pizza Feast', 'One large pizza, six pieces of garlic bread and a 1.5 L Pepsi.', 2099, 'pizza-feast', [flavour()]);
-  deal('burger-feast-1', 'Burger Feast for One', 'A crunchy chicken burger, regular fries and a 345 ml Pepsi.', 549, 'burger-feast');
-  deal('burger-feast-2', 'Burger Feast for Two', 'Two crunchy chicken burgers, regular fries and two 345 ml Pepsis.', 949, 'burger-feast');
-  deal('burger-feast-3', 'Triple Burger Feast', 'Three burgers, large fries and a 1.5 L Pepsi.', 1849, 'burger-feast', ['First burger', 'Second burger', 'Third burger'].map(label => ({label, options:['Crunchy Chicken', 'Special Zingalato']})));
+  deal('double-treat', 'Double Treat', 'Two medium pizzas, four pieces of garlic bread and a chilled 1.5 L Coca-Cola.', 2699, 'double-treat', [flavour('First pizza'), flavour('Second pizza')]);
+  deal('family-deal', 'Family Deal', 'An XL pizza, four chicken patty burgers, large fries, four pieces of garlic bread and a 1.5 L Coca-Cola.', 4499, 'family-deal', [flavour()]);
+  deal('small-pizza-feast', 'Small Pizza Feast', 'One small pizza, two pieces of garlic bread and a chilled 345 ml Coca-Cola.', 699, 'pizza-feast', [flavour()]);
+  deal('medium-pizza-feast', 'Medium Pizza Feast', 'One medium pizza, two pieces of garlic bread and two 345 ml bottles of Coca-Cola.', 1549, 'pizza-feast', [flavour()]);
+  deal('large-pizza-feast', 'Large Pizza Feast', 'One large pizza, six pieces of garlic bread and a 1.5 L Coca-Cola.', 2099, 'pizza-feast', [flavour()]);
+  deal('burger-feast-1', 'Burger Feast for One', 'A crunchy chicken burger, regular fries and a 345 ml Coca-Cola.', 549, 'burger-feast');
+  deal('burger-feast-2', 'Burger Feast for Two', 'Two crunchy chicken burgers, regular fries and two 345 ml bottles of Coca-Cola.', 949, 'burger-feast');
+  deal('burger-feast-3', 'Triple Burger Feast', 'Three burgers, large fries and a 1.5 L Coca-Cola.', 1849, 'burger-feast', ['First burger', 'Second burger', 'Third burger'].map(label => ({label, options:['Crunchy Chicken', 'Special Zingalato']})));
   add('platter-treat', 'Platter Treat', 'Deals', 'Oven-baked wings, fries, garlic bread, chicken spin rolls and signature dip.', [['Small',799],['Regular',1099]], 'platter', {
     variantDescriptions: [
       'Four wings, regular fries, two pieces of garlic bread, two spin rolls and one dip.',
@@ -75,19 +75,16 @@
   add('signature-dip', 'Signature Dip', 'Sides', 'A portion of Pizzalato’s signature dipping sauce.', serving(60,'One dip'), 'dip');
 
   const bottled = [['345 ml',99],['1.5 L',299]];
-  add('pepsi', 'Pepsi', 'Drinks', 'Chilled cola. The classic pairing for pizza and burgers.', bottled, 'pepsi');
-  add('mirinda', 'Mirinda', 'Drinks', 'Chilled orange soft drink.', bottled, 'mirinda');
-  add('7up', '7UP', 'Drinks', 'Chilled lemon-lime soft drink.', bottled, '7up');
-  add('mountain-dew', 'Mountain Dew', 'Drinks', 'Chilled citrus soft drink.', bottled, 'mountain-dew');
+  add('coca-cola', 'Coca-Cola', 'Drinks', 'Chilled Coca-Cola Original Taste.', bottled, 'coca-cola');
   add('water', 'Water', 'Drinks', 'Bottled drinking water.', [['Small',99],['Large',199]], 'water');
 
   add('double-delight', 'Double Delight', 'Deals', 'Two pizzas, twice the happiness. Choose a size and a flavour for each pizza.', [['2 small pizzas',999],['2 medium pizzas',1999],['2 large pizzas',2999]], 'pizza', {photo:'delight', choices:[flavour('First pizza'),flavour('Second pizza')], badge:'Double delight'});
   add('midnight-pizza', 'Midnight Pizza', 'Deals', 'Your late-night pizza fix, from 10:30 PM until closing.', [['Small',449],['Medium',999],['Large',1549]], 'pizza', {photo:'midnight', choices:[flavour()], inquiryOnly:true, note:'Available from 10:30 PM until closing. Ask the restaurant about tonight’s availability.', badge:'After 10:30 PM'});
   add('pizzalato-express', 'Pizzalato Express', 'Deals', 'A one-metre pizza for 6–8 people: three flavours, 36 slices and three dipping sauces.', [['One-metre pizza',2999]], 'pizza', {photo:'express', choices:[flavour('First flavour'),flavour('Second flavour'),flavour('Third flavour')], inquiryOnly:true, note:'Dine-in only. Ask the restaurant about availability.', badge:'Dine-in only'});
-  deal('new-year-patty', 'Patty Burger Deal', 'One patty burger, fries and a regular Pepsi.', 350, 'burger');
-  deal('new-year-zinger', 'Zinger Burger Deal', 'One zinger burger, fries and a regular Pepsi.', 550, 'burger');
-  deal('new-year-two-patty', 'Two Patty Burgers', 'Two patty burgers and a regular Pepsi.', 600, 'burger');
-  deal('new-year-two-zinger', 'Two Zinger Burgers', 'Two zinger burgers and a regular Pepsi.', 800, 'burger');
+  deal('new-year-patty', 'Patty Burger Deal', 'One patty burger, fries and a regular Coca-Cola.', 350, 'burger');
+  deal('new-year-zinger', 'Zinger Burger Deal', 'One zinger burger, fries and a regular Coca-Cola.', 550, 'burger');
+  deal('new-year-two-patty', 'Two Patty Burgers', 'Two patty burgers and a regular Coca-Cola.', 600, 'burger');
+  deal('new-year-two-zinger', 'Two Zinger Burgers', 'Two zinger burgers and a regular Coca-Cola.', 800, 'burger');
   const dealPhotos = {'double-treat':'double','family-deal':'family','small-pizza-feast':'small','medium-pizza-feast':'medium','large-pizza-feast':'large','burger-feast-1':'burger','burger-feast-2':'burger','burger-feast-3':'burger','platter-treat':'wings','new-year-patty':'patty','new-year-zinger':'burger','new-year-two-patty':'patty','new-year-two-zinger':'burger'};
   // Product photographs from this restaurant's verified Foodpanda menu.
   const originalPhotoIds = new Set([
@@ -102,10 +99,18 @@
     'loaded-fries',
   ]);
   const variantPhotos = {
+    'coca-cola':['coke-small','coke-large'],
     'chicken-roll-paratha':['original-chicken-roll-paratha','original-chicken-roll-paratha-cheese'],
     'chicken-shawarma':['original-arabic-chicken-shawarma','original-chicken-cheese-shawarma']
   };
+  const drinks = {
+    'family-deal':'1.5 L', 'double-treat':'1.5 L', 'small-pizza-feast':'345 ml',
+    'medium-pizza-feast':'2 × 345 ml', 'large-pizza-feast':'1.5 L',
+    'burger-feast-1':'345 ml', 'burger-feast-2':'2 × 345 ml', 'burger-feast-3':'1.5 L'
+  };
   for (const item of menu) {
+    const drink = drinks[item.id] || (item.id.startsWith('new-year-') ? 'Regular' : '');
+    if (drink) item.drink = drink;
     if (dealPhotos[item.id]) item.photo = dealPhotos[item.id];
     if (originalPhotoIds.has(item.id)) item.photo = 'original-' + item.id;
     if (item.id === 'seekh-kabab') item.photo = 'original-seekh-kabab-pizza';

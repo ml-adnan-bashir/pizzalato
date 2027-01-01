@@ -340,46 +340,46 @@
     "60610.webp",
     1245,
     1536,
-    125,
-    590,
-    905,
-    575
+    110,
+    585,
+    746,
+    580
   ],
   "medium": [
     "60616.webp",
     1268,
     1536,
-    80,
-    565,
-    995,
-    605
+    68,
+    557,
+    836,
+    630
   ],
   "large": [
     "60611.webp",
     1019,
     1536,
-    35,
-    525,
-    880,
-    600
+    32,
+    507,
+    724,
+    635
   ],
   "double": [
     "60607.webp",
     1005,
     1536,
     0,
-    895,
-    1005,
-    641
+    886,
+    706,
+    650
   ],
   "family": [
     "60608.webp",
     1057,
     1536,
-    60,
-    460,
-    985,
-    775
+    238,
+    454,
+    815,
+    791
   ],
   "delight": [
     "60614.webp",
@@ -408,23 +408,23 @@
     1220,
     405
   ],
-  "pepsi-small": [
-    "pepsi-345ml.jpg",
-    1000,
-    1000,
-    360,
-    75,
-    280,
-    825
+  "coke-small": [
+    "coca-cola-345ml.webp",
+    1200,
+    800,
+    478,
+    43,
+    244,
+    714
   ],
-  "pepsi-large": [
-    "pepsi-1500ml.jpg",
+  "coke-large": [
+    "coca-cola-1500ml.jpg",
     1000,
     1000,
-    350,
-    60,
-    290,
-    875
+    338,
+    29,
+    341,
+    945
   ]
 };
   Object.assign(photos, {
@@ -437,13 +437,16 @@
   });
   const escape = value => String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   window.foodPhoto = (key, className = '', alt = 'Pizzalato food') => {
-    if(key==='pepsi') key='pepsi-large';
     if(!photos[key]) return '';
     const [file,w,h,x,y,cw,ch] = photos[key];
-    const packshot=key.startsWith('pepsi-');
+    const packshot=key.startsWith('coke-');
     const fit=packshot?'meet':'slice';
     return `<svg class="photo-view ${packshot?'packshot':'original-photo'} ${escape(className)}" viewBox="0 0 ${cw} ${ch}" role="img" aria-label="${escape(alt)}" preserveAspectRatio="xMidYMid ${fit}"><svg x="0" y="0" width="${cw}" height="${ch}" viewBox="${x} ${y} ${cw} ${ch}" overflow="hidden" preserveAspectRatio="xMidYMid meet"><image href="assets/photos/${file}" width="${w}" height="${h}" /></svg></svg>`;
   };
+  window.drinkPanel = (key,pair=false) => {
+    const bottle=window.foodPhoto(key,'','Coca-Cola');
+    return '<span class="drink-panel'+(pair?' pair':'')+'" aria-hidden="true">'+bottle+(pair?bottle:'')+'</span>';
+  };
   const hero=document.getElementById('hero-food');
-  if(hero) hero.innerHTML=window.foodPhoto('family','original-hero','Pizzalato Family Deal');
+  if(hero) hero.innerHTML=window.foodPhoto('family','original-hero','Pizzalato Family Deal')+window.drinkPanel('coke-large');
 })();
