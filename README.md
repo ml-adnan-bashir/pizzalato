@@ -1,27 +1,29 @@
 # Pizzalato
 
-Public static website for Pizzalato, Chakri Road, Rawalpindi: menu, meal deals, product options, and a shopping bag. Orders are prepared in the browser and handed off to WhatsApp for the restaurant to confirm. The bag is stored locally in the visitor's browser; no payment processing is included.
+Public restaurant website at https://pizzalato.pk, for Pizzalato on Chakri Road, Rawalpindi. The responsive storefront includes the menu, meal deals, size and flavour choices, extras, a shopping bag, and a WhatsApp order handoff. The restaurant confirms availability and delivery charges; the site does not take payment.
 
-## GitHub Pages
+## Publishing and maintenance
 
-Publish from the `main` branch and the repository root (`/`). The Pages custom domain and `CNAME` are `pizzalato.pk`. The `.nojekyll` file enables direct static publishing.
+GitHub Pages publishes the repository root from `main`. Keep `CNAME` as `pizzalato.pk` and retain `.nojekyll`. This repository has its own Pages domain; no portfolio or other repository configuration is required.
 
-## New Year launch
+`index.html` and `full-site.html` provide the same restaurant homepage. Update both together. Layout lives in `storefront.css`; menu data in `menu.js`; ordering in `storefront.js`; photo crops in `photos.js`. The original site is preserved in the `full-site-backup` branch, and older assets remain available in repository history.
 
-The temporary `index.html` contains the Pizzalato logo, rotating pizza mark, and a large mechanical split-flap countdown to **1 January 2027 at 00:00 Pakistan Standard Time (UTC+05:00)**. The deadline is fixed for all visitors. `launch-countdown.js` opens `full-site.html` at or after that instant, including when a visitor returns to a backgrounded tab.
+The January 2027 redesign uses the owner's supplied promotional photographs without modifying the original image files. `photos.js` displays selected regions through SVG viewports. Pepsi packshots are real product photos. See `assets/photos/SOURCES.md` for provenance. No generated food imagery is used in the redesigned storefront.
 
-Sound is off initially. One Sound on / Sound off button controls both the tick-tock clock and original tabla/dhol percussion loop. Audio pauses while the page is hidden. The MP3 assets were generated specifically for this site; they require no external audio service at playback time. Reduced-motion preferences disable the pizza rotation and flap transitions.
+Prices and bundle contents follow the supplied posters. Midnight deals state their 10:30 PM start, but no unverified closing time is assumed; they use a WhatsApp availability inquiry. The one-metre Express pizza is dine-in only and also uses an inquiry instead of entering the delivery bag. Keep these restrictions when updating menu data.
 
-`full-site.html` preserves the complete original homepage. Menu data, ordering scripts, styles, and existing assets remain in place. Update the full website in `full-site.html`, `menu.js`, `app.js`, and `style.css` while the countdown is running. The `full-site-backup` branch preserves the entire site as it stood before the temporary landing page.
+## Ordering
 
-To remove the temporary landing page later, copy `full-site.html` over `index.html`; keep the domain and Pages settings unchanged.
+The bag is stored in the visitor's browser under `pizzalato-bag-v1`. Saved items are validated against the current menu and prices are recalculated. Customer name, address and notes stay in the browser until the visitor continues to WhatsApp. The visitor must send the prepared message themselves; the website does not automatically submit an order.
+
+## Sound and New Year celebration
+
+The single Sound on / Sound off control starts the original tabla/dhol percussion track only after a visitor chooses it. Audio pauses while the page is hidden. The existing generated MP3 is hosted locally.
+
+`new-year-fireworks.js` runs from **1 January 2027 at 00:00 PKT** until **3 January 2027 at 00:00 PKT**. Its transparent overlay never captures clicks, pauses in hidden tabs, respects reduced-motion preferences, and stops at the shared end time.
 
 ## Shared click count
 
-`analytics.js` records trusted clicks across the coming-soon page and full website, including menu, bag, sound controls, and background clicks. Events are sent to the existing portfolio collector as interactions (`kind: link`), so they increase its shared all-time total without changing unique-visitor counts. A physical click on an input label counts once. Retries reuse an event ID to avoid duplicate counts.
+`analytics.js` records trusted clicks across the restaurant page, including menu, bag and sound controls. Events go to the existing portfolio collector as interactions (`kind: link`) and increase its shared all-time total without changing unique-visitor counts. Input-label duplicates are suppressed and retries reuse event IDs.
 
-Only a random event ID, the Pizzalato page path, and a fixed interaction label are sent. The script sends no form values, clicked text, query strings, fragments, cookies, or persistent visitor IDs. The existing portfolio report groups these records under external link interactions.
-
-## New Year fireworks
-
-`new-year-fireworks.js` celebrates on the full website from **1 January 2027 at 00:00 PKT** until **3 January 2027 at 00:00 PKT**. The transparent overlay never captures clicks and leaves the lower page clear. It pauses in hidden tabs, follows reduced-motion preferences, and stops at the shared end time.
+Only a random event ID, the Pizzalato page path and a fixed interaction label are sent. No form values, clicked text, query strings, fragments, cookies or persistent visitor IDs are included.

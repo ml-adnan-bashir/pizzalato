@@ -13,7 +13,7 @@
   deal('double-treat', 'Double Treat', 'Two medium pizzas, four pieces of garlic bread and a chilled 1.5 L Pepsi.', 2699, 'double-treat', [flavour('First pizza'), flavour('Second pizza')]);
   deal('family-deal', 'Family Deal', 'An XL pizza, four chicken patty burgers, large fries, four pieces of garlic bread and a 1.5 L Pepsi.', 4499, 'family-deal', [flavour()]);
   deal('small-pizza-feast', 'Small Pizza Feast', 'One small pizza, two pieces of garlic bread and a chilled 345 ml Pepsi.', 699, 'pizza-feast', [flavour()]);
-  deal('medium-pizza-feast', 'Medium Pizza Feast', 'One medium pizza, four pieces of garlic bread and two 345 ml Pepsis.', 1549, 'pizza-feast', [flavour()]);
+  deal('medium-pizza-feast', 'Medium Pizza Feast', 'One medium pizza, two pieces of garlic bread and two 345 ml Pepsis.', 1549, 'pizza-feast', [flavour()]);
   deal('large-pizza-feast', 'Large Pizza Feast', 'One large pizza, six pieces of garlic bread and a 1.5 L Pepsi.', 2099, 'pizza-feast', [flavour()]);
   deal('burger-feast-1', 'Burger Feast for One', 'A crunchy chicken burger, regular fries and a 345 ml Pepsi.', 549, 'burger-feast');
   deal('burger-feast-2', 'Burger Feast for Two', 'Two crunchy chicken burgers, regular fries and two 345 ml Pepsis.', 949, 'burger-feast');
@@ -81,5 +81,18 @@
   add('mountain-dew', 'Mountain Dew', 'Drinks', 'Chilled citrus soft drink.', bottled, 'mountain-dew');
   add('water', 'Water', 'Drinks', 'Bottled drinking water.', [['Small',99],['Large',199]], 'water');
 
+  add('double-delight', 'Double Delight', 'Deals', 'Two pizzas, twice the happiness. Choose a size and a flavour for each pizza.', [['2 small pizzas',999],['2 medium pizzas',1999],['2 large pizzas',2999]], 'pizza', {photo:'delight', choices:[flavour('First pizza'),flavour('Second pizza')], badge:'Double delight'});
+  add('midnight-pizza', 'Midnight Pizza', 'Deals', 'Your late-night pizza fix, from 10:30 PM until closing.', [['Small',449],['Medium',999],['Large',1549]], 'pizza', {photo:'midnight', choices:[flavour()], inquiryOnly:true, note:'Available from 10:30 PM until closing. Ask the restaurant about tonight’s availability.', badge:'After 10:30 PM'});
+  add('pizzalato-express', 'Pizzalato Express', 'Deals', 'A one-metre pizza for 6–8 people: three flavours, 36 slices and three dipping sauces.', [['One-metre pizza',2999]], 'pizza', {photo:'express', choices:[flavour('First flavour'),flavour('Second flavour'),flavour('Third flavour')], inquiryOnly:true, note:'Dine-in only. Ask the restaurant about availability.', badge:'Dine-in only'});
+  deal('new-year-patty', 'Patty Burger Deal', 'One patty burger, fries and a regular Pepsi.', 350, 'burger');
+  deal('new-year-zinger', 'Zinger Burger Deal', 'One zinger burger, fries and a regular Pepsi.', 550, 'burger');
+  deal('new-year-two-patty', 'Two Patty Burgers', 'Two patty burgers and a regular Pepsi.', 600, 'burger');
+  deal('new-year-two-zinger', 'Two Zinger Burgers', 'Two zinger burgers and a regular Pepsi.', 800, 'burger');
+  const dealPhotos = {'double-treat':'double','family-deal':'family','small-pizza-feast':'small','medium-pizza-feast':'medium','large-pizza-feast':'large','burger-feast-1':'burger','burger-feast-2':'burger','burger-feast-3':'burger','platter-treat':'wings','new-year-patty':'patty','new-year-zinger':'burger','new-year-two-patty':'patty','new-year-two-zinger':'burger'};
+  for (const item of menu) {
+    if (dealPhotos[item.id]) item.photo = dealPhotos[item.id];
+    if (item.id.startsWith('new-year-')) item.badge = 'New Year deal';
+  }
   window.MENU = menu;
 })();
+

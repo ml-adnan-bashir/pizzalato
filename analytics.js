@@ -7,7 +7,7 @@
 
   const endpoint = 'https://portfolio-visit-reports.ml-adnan-bashir.chatgpt.site/collect';
   const target = 'https://pizzalato.pk' + location.pathname.replace(/\/index\.html$/i, '/');
-  const label = /\/full-site\.html$/i.test(location.pathname)
+  const label = document.body.dataset.page === 'restaurant' || /\/full-site\.html$/i.test(location.pathname)
     ? 'Pizzalato — Menu interactions'
     : 'Pizzalato — Coming soon interactions';
   let forwardedControl = null;
@@ -65,3 +65,4 @@
   document.addEventListener('click', activated, true);
   document.addEventListener('auxclick', activated, true);
 })();
+
